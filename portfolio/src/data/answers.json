@@ -153,7 +153,7 @@
   "ids": [
    "notes-app"
   ],
-  "text": "Notes is a full-stack app by Shivansh with search, drafts that survive a refresh, and handling for two edits colliding. The front end is React and Vite, the API is Express with MongoDB, and it has a live demo."
+  "text": "Notes is a full-stack app by Shivansh for writing and finding notes. You can use rich-text formatting, add text from PDFs by choosing pages, and search selected notes with Find in notes, then pin a quote or jump to its source. Drafts survive a refresh and edits that collide are caught by a revision check. Visitors can try a sample notebook before signing in, and it uses React and Vite with Express and MongoDB."
  },
  {
   "q": "Tell me about the AI Interviewer project",
@@ -188,14 +188,14 @@
   "ids": [
    "dashboard-builder"
   ],
-  "text": "Dashboard Builder by Shivansh lets you drag, resize and save dashboard blocks. It is built with PHP, MySQL and the Canvas API with no dependencies, and it is live on Railway."
+  "text": "Dashboard Builder by Shivansh is a design-tool-style workspace where you add, move, resize and save dashboard blocks. It has rich-text blocks, image upload with type and size checks, and bar and line charts drawn on the HTML5 Canvas, with an inspector for position, size and appearance. It is plain PHP with MySQL and no dependencies, and keeps a local draft if the database is unavailable."
  },
  {
   "q": "What is VideoMeet?",
   "ids": [
    "video-meet"
   ],
-  "text": "VideoMeet by Shivansh is a meeting workspace built on WebRTC with React and Tailwind. It has a demo that needs no sign-up."
+  "text": "VideoMeet by Shivansh is a React and Tailwind meeting workspace for preparing, joining and following up on client calls, built around WebRTC. The public recruiter demo needs no account and opens a fictional client meeting across six screens: landing, workspace, pre-meeting, in-meeting, recap and a Notes connection. In that demo the camera and mic, the recap and saving to Notes are simulated, so it makes no real calls."
  },
  {
   "q": "Did you win a hackathon?",

@@ -921,7 +921,7 @@
 {
 "id": "notes-app",
 "title": "Notes app",
-"text": "Notes is a full-stack app by Shivansh with search, drafts that survive a refresh, and handling for two edits colliding. The front end is React and Vite, and the API is Express with MongoDB. It has a live demo.",
+"text": "Notes is a full-stack app by Shivansh for writing and finding notes. You can use rich-text formatting, add text from PDFs by choosing pages, and search selected notes with Find in notes, then pin a quote or jump to its source. Drafts survive a refresh and edits that collide are caught by a revision check. Visitors can try a sample notebook before signing in, and it uses React and Vite with Express and MongoDB.",
 "tags": [
 "notes",
 "notepad",
@@ -937,15 +937,23 @@
 "app"
 ],
 "aliases": [
-"notes app",
+"add text from pdf",
+"draft",
+"edit conflict",
+"find in notes",
 "note taking app",
-"notepad"
+"notepad",
+"notes",
+"notes app",
+"pdf notes",
+"rich text",
+"sample notebook"
 ]
 },
 {
 "id": "dashboard-builder",
 "title": "Dashboard Builder",
-"text": "Dashboard Builder by Shivansh lets you drag, resize and save dashboard blocks. It is built with PHP, MySQL and the Canvas API with no dependencies, and is live on Railway.",
+"text": "Dashboard Builder by Shivansh is a design-tool-style workspace where you add, move, resize and save dashboard blocks. It has rich-text blocks, image upload with type and size checks, and bar and line charts drawn on the HTML5 Canvas, with an inspector for position, size and appearance. It is plain PHP with MySQL and no dependencies, and keeps a local draft if the database is unavailable.",
 "tags": [
 "dashboard",
 "builder",
@@ -959,17 +967,23 @@
 "blocks"
 ],
 "aliases": [
+"bar chart",
+"canvas api",
+"charts",
 "dashboard",
 "dashboard builder",
+"drag and drop",
+"image upload",
+"line chart",
+"mysql",
 "php project",
-"canvas api",
-"drag and drop"
+"rich text"
 ]
 },
 {
 "id": "video-meet",
 "title": "VideoMeet",
-"text": "VideoMeet by Shivansh is a meeting workspace built on WebRTC with React and Tailwind. It has a demo that needs no sign-up.",
+"text": "VideoMeet by Shivansh is a React and Tailwind meeting workspace for preparing, joining and following up on client calls, built around WebRTC. The public recruiter demo needs no account and opens a fictional client meeting across six screens: landing, workspace, pre-meeting, in-meeting, recap and a Notes connection. In that demo the camera and mic, the recap and saving to Notes are simulated, so it makes no real calls.",
 "tags": [
 "video",
 "meet",
@@ -983,11 +997,15 @@
 "conferencing"
 ],
 "aliases": [
-"videomeet",
+"meeting app",
+"northline",
+"recruiter demo",
+"screening room",
+"simulated calls",
 "video call app",
 "video conferencing",
-"webrtc",
-"meeting app"
+"videomeet",
+"webrtc"
 ]
 },
 {
@@ -2032,7 +2050,7 @@
 {
 "id": "live-demos",
 "title": "Live demos to try",
-"text": "Visitors can try live demos of the Notes app and the VideoMeet meeting app, and the VideoMeet demo needs no sign-up. More live demos are coming.",
+"text": "Visitors can try the live Notes app, which has a sample notebook to use before signing in, and the VideoMeet recruiter demo, which needs no account. More live demos are coming.",
 "tags": [
 "demo",
 "demos",

@@ -39,15 +39,15 @@ const STUDIES: Record<string, Study> = {
       ["New versions replace old", "A new version of a document is fully processed and then swapped in at once."],
       ["Delete means gone", "Deleting a document removes its file, chunks, embeddings and the answers that quoted it."],
     ],
-    next: { title: "Notes", text: "A full-stack app with search, drafts and edit-conflict handling.", href: "#/work/notes", cta: "Read it" },
+    next: { title: "Notes", text: "A full-stack app to write, format and find notes, with PDF import and edit-conflict handling.", href: "#/work/notes", cta: "Read it" },
   },
   notes: {
     title: "Notes",
-    lede: "A full-stack notes app with search, drafts that survive a refresh, and handling for two edits colliding.",
-    facts: [["Front end", "React and Vite"], ["API", "Express with MongoDB"], ["Type", "Full-stack app"], ["Cover art", "A drawn sketch, not a screenshot"]],
+    lede: "A full-stack app for writing notes, adding text from PDFs and finding the passages you saved. Drafts survive a refresh, and edits that collide are caught.",
+    facts: [["Front end", "React and Vite, on Netlify"], ["API", "Express with MongoDB, on Render"], ["Try it", "<a class=\"ul\" href=\"https://nottepaddapp.netlify.app/\" target=\"_blank\" rel=\"noopener noreferrer\">Live demo with a sample notebook</a>"], ["Cover art", "A drawn sketch, not a screenshot"]],
     band: "sketch",
     stepsTitle: "What it does",
-    steps: [["Search", "Notes can be searched."], ["Drafts survive a refresh", "A draft is still there after the page is refreshed."], ["Edits that collide", "The app has handling for two edits colliding."]],
+    steps: [["Write and format", "Rich-text formatting is saved with each note."], ["Add from PDFs", "Drop in a PDF and choose the pages to add. Your browser reads the file."], ["Find in notes", "Search selected notes, pin a quote and jump back to its source."], ["Edits that collide", "A revision check catches two edits at once, and drafts survive a refresh."]],
     next: { title: "Interview Analyzer", text: "The platform I built end to end at EDMO.", href: "#/work/interview-analyzer", cta: "Read it" },
   },
 };
@@ -60,7 +60,7 @@ export function caseStudy(id: string): { mount(main: HTMLElement): void } {
   return {
     mount(main) {
       const band = s.band === "sketch"
-        ? `<div class="band k k-i"><div><span class="q">What it is</span><span class="t">${s.title}: search, drafts and edit-conflict handling in one app.</span></div><div class="sketch"><div class="sk">${NOTES_SKETCH}</div></div></div>`
+        ? `<div class="band k k-i"><div><span class="q">What it is</span><span class="t">${s.title}: write, find and keep your notes safe in one app.</span></div><div class="sketch"><div class="sk">${NOTES_SKETCH}</div></div></div>`
         : s.band
           ? `<div class="band k k-i" style="grid-template-columns:minmax(0,1fr)"><div><span class="q">The principle behind it</span><span class="t">${s.band}</span></div></div>`
           : "";
