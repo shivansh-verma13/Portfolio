@@ -1,6 +1,6 @@
 import { route } from "../../src/agent/router";
 import { retrieve } from "../../src/agent/retriever";
-import { buildMessages, checkAi } from "../../src/agent/llm";
+import { buildMessages, checkAi, CHECK_VERSION } from "../../src/agent/llm";
 import { normalizeQuestion } from "../../src/agent/curated";
 import { takeDaily, type CounterStore } from "../../src/agent/usage";
 
@@ -151,7 +151,7 @@ export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
 
   // A question already answered (with these same notes) costs nothing.
   const cache = deps.cache === undefined ? await blobs("ask-cache") : deps.cache;
-  const fingerprint = await sha256(`${normalizeQuestion(question)}|${top.map((p) => p.id + p.text).join("|")}`);
+  const fingerprint = await sha256(`v${CHECK_VERSION}|${normalizeQuestion(question)}|${top.map((p) => p.id + p.text).join("|")}`);
   try {
     const hit = cache ? await cache.get(fingerprint) : null;
     if (hit) return finish({ text: hit, sources, cached: true }, 200, "cache-hit", { cached: true });
@@ -198,7 +198,7 @@ export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
           rejected = { reason: verdict.reason, via, draft: (r.text ?? "").slice(0, 400) };
           detail.push(`${via}:rejected-${verdict.reason}`);
           events.push({ evt: "rejected", via, reason: verdict.reason, draft: rejected.draft });
-          continue; // try the next model: a different one may write it better
+          break; // try the other provider (a different model may write it better), not this one's next model
         }
         try {
           await cache?.set(fingerprint, verdict.text);

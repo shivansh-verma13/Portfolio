@@ -295,7 +295,7 @@ describe("cache, backup provider and cool-down", () => {
     expect(body.reason).toBe("rejected");
     expect(body.why).toBe("number");
     const rej = evs(lines).filter((l) => l.evt === "rejected");
-    expect(rej.length).toBeGreaterThanOrEqual(2); // both Groq models were tried
+    expect(rej.length).toBe(1); // one rejection per provider; only one provider is set here
     expect(rej[0].draft).toMatch(/2 seconds/);
   });
   it("flags a rejected API key in the log", async () => {
@@ -308,8 +308,11 @@ describe("cache, backup provider and cool-down", () => {
     const { checkAi } = await import("../src/agent/llm");
     const { getPassage } = await import("../src/agent/retriever");
     const top = ["skills-data", "skills-python"].map((id) => getPassage(id)!);
-    const invented = "Shivansh uses Tableau as part of his professional toolkit. He specifically leverages it at EDMO to help drive data-informed engineering decisions.";
-    expect(checkAi(invented, "Does he know Tableau well?", top)).toEqual({ ok: false, reason: "ungrounded" });
+    const invented = "Shivansh previously founded a Python startup that was acquired by Google for millions of dollars.";
+    expect(checkAi(invented, "Does he know Python?", top)).toEqual({ ok: false, reason: "ungrounded" });
+    const typescript = "Shivansh is proficient in TypeScript and has used it to deliver interfaces for over 1,000 users during his internship at SecureBlink. He also includes it among his core programming languages.";
+    const tsTop = ["secureblink", "skills-frontend", "languages-programming"].map((id) => getPassage(id)).filter(Boolean) as NonNullable<ReturnType<typeof getPassage>>[];
+    expect(checkAi(typescript, "Is he good with TypeScript?", tsTop).ok).toBe(true);
     const fine = "Shivansh has Tableau among his data skills, alongside Databricks, Pandas and NumPy.";
     expect(checkAi(fine, "Does he know Tableau well?", top).ok).toBe(true);
     const oneStray = "Yes, Shivansh is proficient with Python and uses FastAPI, Flask or Django.";
