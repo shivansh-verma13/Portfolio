@@ -21,7 +21,7 @@ export const config = {
 
 const MAX_QUESTION = 300;
 const MAX_BODY = 2000;
-const TIMEOUT_MS = 8000;
+const TIMEOUT_MS = 9000;
 const COOLDOWN_MS = 60_000;
 const FALLBACK = { fallback: true };
 
@@ -72,7 +72,7 @@ export function providers(env = process.env): Provider[] {
       name: "backup",
       base: env.LLM2_BASE_URL || "https://generativelanguage.googleapis.com/v1beta/openai",
       key: k2,
-      models: list(env.LLM2_MODEL, ["gemini-3.8-flash"]),
+      models: list(env.LLM2_MODEL, ["gemini-3.1-flash-lite", "gemini-3.8-flash"]),
     });
   }
   return out;
@@ -84,17 +84,15 @@ export const resetCooldowns = () => coolUntil.clear();
 
 type Call = { status: number; text?: string };
 async function callModel(p: Provider, model: string, messages: unknown): Promise<Call> {
-  const reasoning = model.startsWith("openai/gpt-oss");
+  // Reasoning models spend tokens "thinking" first. Ask for as little as possible so the answer is quick,
+  // and leave room in max_tokens for it.
+  const gptOss = model.startsWith("openai/gpt-oss");
+  const gemini = model.startsWith("gemini");
+  const extra = gptOss ? { reasoning_effort: "low", include_reasoning: false } : gemini ? { reasoning_effort: "low" } : {};
   const res = await fetch(`${p.base.replace(/\/$/, "")}/chat/completions`, {
     method: "POST",
     headers: { "content-type": "application/json", authorization: `Bearer ${p.key}` },
-    body: JSON.stringify({
-      model,
-      messages,
-      temperature: 0.2,
-      max_tokens: reasoning ? 700 : 220,
-      ...(reasoning ? { reasoning_effort: "low", include_reasoning: false } : {}),
-    }),
+    body: JSON.stringify({ model, messages, temperature: 0.2, max_tokens: gptOss || gemini ? 700 : 220, ...extra }),
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
   if (!res.ok) return { status: res.status };
