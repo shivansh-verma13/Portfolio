@@ -40,7 +40,7 @@ const THIS_SITE =
 const LOCATION = /\b(where (do you|does he|are you|is he) (live|based|from)|your location|his location|which city|what city|where.*\bbased)\b/;
 
 export const IDENTITY_REPLY =
-  "I am the assistant on Shivansh Verma's portfolio. I answer questions about his work, projects and background from his résumé and project notes. Try \"What did you build at EDMO?\" or \"Did you win a hackathon?\"";
+  "I am the assistant on Shivansh Verma's portfolio. I answer questions about his work, projects and background from his résumé and project notes. Try \"What did he build at EDMO?\" or \"Did he win a hackathon?\"";
 
 export function normalise(q: string): string {
   return q.toLowerCase().trim().slice(0, 300);

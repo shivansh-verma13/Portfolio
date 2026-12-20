@@ -70,11 +70,11 @@ describe("checker", () => {
 import { onTopic } from "../src/agent/checker";
 describe("onTopic", () => {
   it("rejects a true sentence about another subject", () => {
-    expect(onTopic("What did you build at EDMO?", "Shivansh won 1st Prize at the iSchoolConnect Hackathon in July 2025.")).toBe(false);
+    expect(onTopic("What did he build at EDMO?", "Shivansh won 1st Prize at the iSchoolConnect Hackathon in July 2025.")).toBe(false);
     expect(onTopic("Tell me about the Interview Analyzer", "He was a Front-End Developer Intern at SecureBlink.")).toBe(false);
   });
   it("accepts an answer that names the topic", () => {
-    expect(onTopic("What did you build at EDMO?", "At EDMO he builds Angular modules.")).toBe(true);
+    expect(onTopic("What did he build at EDMO?", "At EDMO he builds Angular modules.")).toBe(true);
     expect(onTopic("Does he know Pinecone?", "He has used pgvector, Pinecone and FAISS.")).toBe(true);
   });
 });

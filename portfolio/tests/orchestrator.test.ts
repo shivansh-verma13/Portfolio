@@ -25,7 +25,7 @@ describe("orchestrator", () => {
 
   it("fires stage hooks in order for a retrieval question", async () => {
     const events: string[] = [];
-    await ask("How fast is your assistant?", { onStage: (s: Stage, st) => events.push(`${s}:${st}`) });
+    await ask("How fast is the EDMO assistant?", { onStage: (s: Stage, st) => events.push(`${s}:${st}`) });
     expect(events).toEqual([
       "router:start", "router:done", "retriever:start", "retriever:done",
       "writer:start", "writer:done", "checker:start", "checker:done",

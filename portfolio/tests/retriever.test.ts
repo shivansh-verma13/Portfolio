@@ -5,15 +5,15 @@ const top = (q: string) => retrieve(q)[0]?.passage.id;
 
 describe("retriever", () => {
   it.each([
-    ["How fast is your assistant?", "edmo-speed"],
+    ["How fast is the EDMO assistant?", "edmo-speed"],
     ["Do you know AWS?", "skills-cloud"],
     ["Tell me about the Notes app", "notes-app"],
-    ["Did you win a hackathon?", "hackathon"],
-    ["Where did you study?", "education"],
+    ["Did he win a hackathon?", "hackathon"],
+    ["Where did he study?", "education"],
   ])("%s -> %s", (q, id) => expect(top(q)).toBe(id));
 
   it("finds an EDMO passage for what he built there", () => {
-    expect(top("What did you build at EDMO?")).toMatch(/^edmo-/);
+    expect(top("What did he build at EDMO?")).toMatch(/^edmo-/);
   });
   it("finds the document chat passages", () => {
     expect(["doc-chat", "doc-chat-decisions"]).toContain(top("How does the document chat check answers?"));

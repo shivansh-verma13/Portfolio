@@ -8,14 +8,14 @@ import { curatedFor } from "./curated";
 import { followUps } from "./followups";
 
 export const suggestedQuestions: string[] = [
-  "How fast is your assistant?",
-  "What did you build at EDMO?",
+  "How fast is the EDMO assistant?",
+  "What did he build at EDMO?",
   "Tell me about the Notes app",
-  "Did you win a hackathon?",
+  "Did he win a hackathon?",
 ];
 
 const REFUSAL =
-  "I only answer questions about Shivansh's work, projects and background. Try \"What did you build at EDMO?\" or \"Did you win a hackathon?\"";
+  "I only answer questions about Shivansh's work, projects and background. Try \"What did he build at EDMO?\" or \"Did he win a hackathon?\"";
 const NO_NOTES = "I don't have that in my notes. Email him and he will tell you directly.";
 
 const toSources = (ps: Passage[]) => ps.map(({ id, title }) => ({ id, title }));
