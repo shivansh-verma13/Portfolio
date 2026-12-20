@@ -126,7 +126,9 @@
 "availability to join",
 "can you join immediately",
 "open to work",
-"looking for a job"
+"looking for a job",
+"open to relocating",
+"relocate"
 ]
 },
 {
@@ -1614,7 +1616,7 @@
 {
 "id": "location",
 "title": "Location",
-"text": "Shivansh is based in Ghaziabad (Delhi NCR), India. He works at EDMO in Noida, India.",
+"text": "Shivansh is based in Ghaziabad (Delhi NCR), India. He works at EDMO in Noida, India. He is open to relocating for the right role.",
 "tags": [
 "location",
 "where",
@@ -1636,7 +1638,11 @@
 "ghaziabad",
 "which city",
 "relocate",
-"remote"
+"remote",
+"open to relocating",
+"willing to relocate",
+"relocation",
+"move for a job"
 ]
 },
 {
@@ -1995,6 +2001,58 @@
 "side projects",
 "personal projects",
 "chat with your documents"
+]
+},
+{
+"id": "hardest-work",
+"title": "The hardest things he built",
+"text": "The hardest things Shivansh built are the EDMO multi-agent system and the Interview Analyzer platform. They were hard for four reasons: getting reliable, correct LLM output with guardrails, cutting reply time without losing quality, running for many real users and handling production issues, and coordinating many moving parts (agents, tools, data and APIs) together.",
+"tags": [
+"hardest",
+"challenging",
+"difficult",
+"toughest",
+"hard",
+"problem",
+"challenge",
+"complex",
+"proud",
+"biggest"
+],
+"aliases": [
+"hardest thing",
+"most challenging",
+"toughest project",
+"hard problem",
+"biggest challenge",
+"most difficult",
+"what are you proud of",
+"challenging project"
+]
+},
+{
+"id": "live-demos",
+"title": "Live demos to try",
+"text": "Visitors can try live demos of the Notes app and the VideoMeet meeting app, and the VideoMeet demo needs no sign-up. More live demos are coming.",
+"tags": [
+"demo",
+"demos",
+"live",
+"try",
+"visit",
+"play",
+"hands-on",
+"working",
+"deployed"
+],
+"aliases": [
+"what can i try",
+"live demo",
+"try live",
+"working demo",
+"can i see it working",
+"demos available",
+"live projects"
 ]
 }
 ]
