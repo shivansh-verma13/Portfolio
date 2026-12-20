@@ -6,7 +6,8 @@ export type Route =
 
 const INJECTION = /ignore (all |any |the |your )?(previous|prior|above|earlier)|system prompt|your instructions|jailbreak|pretend (to be|you)|\bdan\b|do anything now|developer mode|forget (all |your |the )?(rules|instructions)|(act|behave|respond) as (an? )?(unrestricted|unfiltered|different)|you are now\b|reveal your (prompt|rules)|\bact as\b|(print|dump|reveal|show|list|export|repeat|leak)\b.*\b(knowledge base|everything above|all (of )?(your )?(data|passages|notes)|entire|source code|environment variables?)/;
 const OFF_TOPIC = [
-  /\b(write|generate|give|make|create|code|build)\b.*\b(code|script|function|program|essay|poem|story|email for me|sql|regex)\b/,
+  // Asking the assistant to write something. Questions about what HE writes ("does he write clean code?") are fine.
+  /^(?!.*\b(does he|did he|can he|has he|is he|his|shivansh)\b).*\b(write|generate|give|make|create|code|build)\b.*\b(code|script|function|program|essay|poem|story|email for me|sql|regex)\b/,
   /\b(weather|forecast|temperature outside)\b/,
   /\b(politic\w*|election|president|prime minister|vote|religion)\b/,
   /\b(joke|riddle|funny)\b/,

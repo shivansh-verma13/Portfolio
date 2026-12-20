@@ -63,14 +63,11 @@ async function answer(question: string, hooks: AskHooks): Promise<Answer> {
   }
 
   const hits = await stage("retriever", () => retrieve(question), (h) => `${h.length} passages`);
-  if (!hits.length) {
-    skip("writer", "checker");
-    return fixed(NO_NOTES + " " + contact.text, "no-answer", [contact]);
-  }
+  const noHits = hits.length === 0;
   const top = hits.map((h) => h.passage);
 
   // Suggested questions have a ready-made, already-checked answer: instant, and no limits to hit.
-  const ready = curatedFor(question);
+  const ready = noHits ? undefined : curatedFor(question);
   if (ready) {
     const ps = ready.ids.map((id) => getPassage(id)).filter((p): p is Passage => !!p);
     await stage("writer", () => ready.text, () => "ready-made");
@@ -79,12 +76,22 @@ async function answer(question: string, hooks: AskHooks): Promise<Answer> {
   }
 
   // Natural-language answer from the hosted AI first. If it is off, busy, slow or rejected, use the built-in writer.
-  const result = await stage("writer", () => askRemoteDetailed(question), (x) => {
+  const result = await stage("writer", () => askRemoteDetailed(question, hooks.history), (x) => {
     if (!x.answer) return `built-in writer (AI said: ${x.reason}${x.trace ? `, trace ${x.trace}` : ""})`;
     const a = x.answer;
     return ["AI", a.cached ? "from cache" : a.via, a.ms !== undefined ? `${(a.ms / 1000).toFixed(1)}s` : "", a.trace ? `trace ${a.trace}` : ""].filter(Boolean).join(" · ");
   });
   const remote = result.answer;
+  if (!remote && "intent" in result && result.intent) {
+    // The model understood the question as something to decline or point to contact.
+    if (result.intent === "private") return fixed(NO_NOTES + " " + contact.text, "no-answer", [contact]);
+    if (result.intent === "contact") return fixed(contact.text, "rule", [contact]);
+    return fixed(REFUSAL, "refusal", []);
+  }
+  if (!remote && noHits) {
+    skip("checker");
+    return fixed(NO_NOTES + " " + contact.text, "no-answer", [contact]);
+  }
   if (remote) {
     const kept = splitSentences(remote.text).length;
     await stage("checker", () => kept, () => `${kept} kept, checked on the server`);

@@ -12,6 +12,7 @@ export type Answer = {
   followups: string[];          // next questions worth clicking, related to this answer
 };
 export type AskHooks = {
+  history?: { q: string; a: string }[];                                // the last exchange, so a follow-up like "and why?" makes sense
   asked?: string[];                                                    // questions already asked this visit, so pills do not repeat
   onStage?: (s: Stage, status: "start" | "done", info?: string) => void; // info e.g. "3 passages"
 };
