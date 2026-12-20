@@ -1,0 +1,1709 @@
+[
+{
+"id": "summary",
+"title": "About Shivansh",
+"text": "Shivansh Verma is a software developer with 2+ years of experience across full-time and internship roles. He specializes in Agentic AI, conversational systems and workflow automation. He is a Software Developer at EDMO (iSchoolConnect).",
+"tags": [
+"about",
+"summary",
+"introduce",
+"yourself",
+"who",
+"overview",
+"background",
+"profile",
+"bio",
+"intro"
+],
+"aliases": [
+"tell me about yourself",
+"who is Shivansh",
+"introduce yourself",
+"about you",
+"background",
+"profile",
+"what do you do",
+"what does he do",
+"his job",
+"current role summary",
+"describe yourself",
+"bio"
+]
+},
+{
+"id": "experience-years",
+"title": "Years of experience",
+"text": "Shivansh has 2+ years of experience across full-time and internship roles. He has about 2 years of professional Python experience. He has about 2 years of React.js and Redux experience.",
+"tags": [
+"years",
+"experience",
+"how",
+"long",
+"professional",
+"python",
+"react",
+"redux",
+"seniority"
+],
+"aliases": [
+"how many years",
+"years of experience",
+"how experienced",
+"work experience length",
+"how long have you been working",
+"seniority",
+"junior or senior"
+]
+},
+{
+"id": "employment-timeline",
+"title": "Employment timeline",
+"text": "Shivansh is a Software Developer at EDMO (iSchoolConnect), Noida, from May 2025 - Present. He was a Front-End Developer Intern at SecureBlink, Noida, from Jul 2024 - Jun 2025. He was a Front-End Developer Intern at PgVala, Remote, from Sep 2023 - Nov 2023. He was a Software Engineering Intern at Hattyhood, Remote, from Sep 2023 - Oct 2023.",
+"tags": [
+"employment",
+"timeline",
+"history",
+"work",
+"companies",
+"employers",
+"jobs",
+"career",
+"previous",
+"past",
+"dates",
+"experience"
+],
+"aliases": [
+"worked before",
+"previous employers",
+"work history",
+"companies worked at",
+"previous jobs",
+"career history",
+"employers",
+"past experience",
+"work experience",
+"list of jobs"
+]
+},
+{
+"id": "startups",
+"title": "Startup experience",
+"text": "Shivansh has worked at four startups: EDMO, SecureBlink, PgVala and Hattyhood. He worked there as an intern and as a full-time developer.",
+"tags": [
+"startup",
+"startups",
+"companies",
+"worked",
+"jobs",
+"experience"
+],
+"aliases": [
+"startup experience",
+"small companies",
+"have you worked at a startup"
+]
+},
+{
+"id": "availability",
+"title": "Availability",
+"text": "Shivansh is an immediate joiner. He is available to join immediately.",
+"tags": [
+"availability",
+"available",
+"joiner",
+"immediate",
+"join",
+"start",
+"joining",
+"hire"
+],
+"aliases": [
+"when can you join",
+"when can you start",
+"are you available",
+"immediate joiner",
+"availability to join",
+"can you join immediately",
+"open to work",
+"looking for a job"
+]
+},
+{
+"id": "edmo-role",
+"title": "EDMO role",
+"text": "Shivansh is a Software Developer at EDMO (iSchoolConnect) in Noida. He has worked there from May 2025 - Present. At EDMO he develops conversational AI systems for university use. At EDMO he builds Angular, Next.js and NestJS modules and AI assistants for universities.",
+"tags": [
+"edmo",
+"ischoolconnect",
+"job",
+"current",
+"work",
+"role",
+"experience",
+"company",
+"noida",
+"present",
+"employer",
+"software",
+"developer"
+],
+"aliases": [
+"current job",
+"current company",
+"where do you work",
+"present employer",
+"what is your job title",
+"designation",
+"what do you do at EDMO",
+"iSchoolConnect",
+"current role",
+"what did you build at edmo",
+"edmo work",
+"do you still work at edmo"
+]
+},
+{
+"id": "edmo-end-date",
+"title": "EDMO dates",
+"text": "Shivansh has worked at EDMO (iSchoolConnect) as a Software Developer from May 2025 - Present. The role is listed as Present.",
+"tags": [
+"edmo",
+"dates",
+"start",
+"end",
+"present",
+"since",
+"joined",
+"when",
+"tenure"
+],
+"aliases": [
+"when did you join edmo",
+"how long at edmo",
+"edmo end date",
+"are you still at edmo",
+"edmo tenure",
+"edmo start date",
+"left edmo"
+]
+},
+{
+"id": "edmo-features",
+"title": "EDMO modules for 1,000+ users",
+"text": "Shivansh engineers Angular and Next.js modules at EDMO for 1,000+ users.",
+"tags": [
+"edmo",
+"features",
+"modules",
+"users",
+"angular",
+"nextjs",
+"nestjs",
+"shipped",
+"built",
+"scale"
+],
+"aliases": [
+"how many users",
+"user scale",
+"modules built",
+"features shipped",
+"angular modules",
+"nextjs modules"
+]
+},
+{
+"id": "edmo-frontend-perf",
+"title": "EDMO front-end performance",
+"text": "At EDMO, Shivansh optimizes Largest Contentful Paint (LCP) and rendering through virtualization and iframe integration. He used react-window for virtualization and iframing, and worked on Core Web Vitals (LCP).",
+"tags": [
+"lcp",
+"largest",
+"contentful",
+"paint",
+"rendering",
+"virtualization",
+"react-window",
+"iframe",
+"iframing",
+"core",
+"web",
+"vitals",
+"performance",
+"frontend",
+"page",
+"load"
+],
+"aliases": [
+"page speed",
+"web performance",
+"core web vitals",
+"lcp",
+"render performance",
+"virtualization",
+"react window",
+"iframing",
+"front end optimization",
+"page load time"
+]
+},
+{
+"id": "edmo-speed",
+"title": "EDMO reply time",
+"text": "Shivansh cut the EDMO assistant's reply time from 30-45 seconds down to 4-10 seconds. He reduced multi-agent response latency at EDMO from 30-45 seconds to 4-10 seconds. He introduced interim conversational responses to keep users engaged while the system searched for information. The median reply is about 4 seconds and the slowest about 10 seconds.",
+"tags": [
+"fast",
+"speed",
+"latency",
+"reply",
+"response",
+"seconds",
+"assistant",
+"performance",
+"multi-agent",
+"interim",
+"slow",
+"quick",
+"time"
+],
+"aliases": [
+"how fast is your assistant",
+"response time",
+"how quick",
+"latency reduction",
+"how did you reduce latency",
+"30-45 seconds",
+"4-10 seconds",
+"interim responses",
+"p50",
+"p99",
+"speed up the agent"
+]
+},
+{
+"id": "edmo-agents",
+"title": "EDMO multi-agent system",
+"text": "Shivansh built a multi-agent system at EDMO. A master orchestrator checks the student's intent and routes requests to database-fetch, drafting, email/SMS and RAG document agents. The student-tasks path is split into sub-agents for fetching from the database, drafting, and sending email or SMS. The other path goes to a document-knowledge agent that uses RAG.",
+"tags": [
+"agents",
+"multi-agent",
+"orchestrator",
+"orchestration",
+"architecture",
+"routing",
+"sub-agents",
+"email",
+"sms",
+"database",
+"drafting",
+"rag",
+"agentic",
+"system"
+],
+"aliases": [
+"multi agent",
+"agentic ai",
+"agent architecture",
+"orchestrator",
+"how does your agent work",
+"agentic experience",
+"do you know agents",
+"ai agents",
+"llm agents",
+"agent system design",
+"sub agents",
+"system orchestration"
+]
+},
+{
+"id": "edmo-intent",
+"title": "Rules plus LLM intent",
+"text": "Shivansh moved the EDMO chatbot's intent handling from a fully LLM-based approach to rules plus LLM. A model is used only when no rule fits.",
+"tags": [
+"intent",
+"rules",
+"llm",
+"chatbot",
+"router",
+"cost",
+"orchestrator",
+"handling",
+"hybrid"
+],
+"aliases": [
+"intent detection",
+"intent classification",
+"rules based",
+"hybrid approach",
+"cost reduction llm",
+"rules plus llm",
+"intent handling"
+]
+},
+{
+"id": "edmo-bots",
+"title": "EDMO chatbots, voicebots and SMS bots",
+"text": "Shivansh developed conversational AI systems at EDMO, including chatbots, voicebots and SMS bots, with multi-agent orchestration. He integrated LLM workflows with university data services and APIs. He worked on guardrails and prompt design.",
+"tags": [
+"chatbot",
+"chatbots",
+"voicebot",
+"voicebots",
+"sms",
+"bots",
+"conversational",
+"ai",
+"universities",
+"guardrails",
+"prompt",
+"integration",
+"voice",
+"chat"
+],
+"aliases": [
+"chatbots",
+"voice bots",
+"sms bots",
+"conversational ai",
+"voice assistants",
+"voice ai",
+"chat voice sms",
+"what bots did you build",
+"assistants for universities",
+"conversational systems",
+"voice experience"
+]
+},
+{
+"id": "edmo-customers",
+"title": "Universities that use EDMO bots",
+"text": "The chatbots, voicebots and SMS bots Shivansh built at EDMO are used by CSU Global, PennWest and WGU.",
+"tags": [
+"csu",
+"global",
+"pennwest",
+"wgu",
+"universities",
+"clients",
+"customers",
+"used",
+"deployed",
+"users"
+],
+"aliases": [
+"which universities",
+"who uses it",
+"clients",
+"csu global",
+"pennwest",
+"wgu",
+"customers of edmo",
+"which clients",
+"deployed where",
+"universities using"
+]
+},
+{
+"id": "edmo-vapi-langfuse",
+"title": "Vapi and Langfuse",
+"text": "Shivansh develops voicebots with Vapi at EDMO. He uses Langfuse for LLM observability and uses Langfuse traces to investigate failures.",
+"tags": [
+"vapi",
+"langfuse",
+"observability",
+"tracing",
+"traces",
+"voice",
+"monitoring",
+"debugging",
+"failures",
+"llm"
+],
+"aliases": [
+"langfuse",
+"vapi",
+"llm observability",
+"tracing",
+"monitoring llm",
+"do you know vapi",
+"do you know langfuse",
+"voice platform",
+"debug ai failures"
+]
+},
+{
+"id": "edmo-evals",
+"title": "Evaluations and guardrails",
+"text": "Shivansh implements evaluations and guardrails at EDMO to assess response quality and support reliable AI behavior. He uses them to assess conversational quality and diagnose failures.",
+"tags": [
+"evaluations",
+"evals",
+"guardrails",
+"quality",
+"reliable",
+"llm",
+"testing",
+"safety",
+"response"
+],
+"aliases": [
+"evals",
+"llm evaluation",
+"evaluate llm responses",
+"evaluate responses",
+"guardrails",
+"response quality",
+"ai reliability",
+"ai safety",
+"testing llm",
+"hallucination",
+"reduce hallucinations"
+]
+},
+{
+"id": "edmo-rag",
+"title": "RAG at EDMO",
+"text": "Shivansh builds retrieval-augmented generation (RAG) workflows at EDMO to ground responses in university information. He architects and tests prompts to improve chatbot accuracy and contextual response quality.",
+"tags": [
+"rag",
+"retrieval",
+"augmented",
+"generation",
+"prompts",
+"prompt",
+"engineering",
+"accuracy",
+"grounding",
+"university",
+"chatbot"
+],
+"aliases": [
+"rag",
+"retrieval augmented generation",
+"prompt engineering",
+"do you know rag",
+"rag pipelines",
+"grounding",
+"llm integration",
+"chatbot accuracy",
+"prompts",
+"knowledge retrieval",
+"llm experience",
+"do you know llm",
+"large language models"
+]
+},
+{
+"id": "edmo-api",
+"title": "EDMO API response time",
+"text": "Shivansh improved API response time at EDMO by 25% through caching, query optimization and modular architecture. He integrated UI components with data services.",
+"tags": [
+"api",
+"response",
+"time",
+"latency",
+"backend",
+"caching",
+"query",
+"optimization",
+"modular",
+"architecture",
+"25%",
+"performance"
+],
+"aliases": [
+"api performance",
+"backend optimization",
+"caching",
+"query optimization",
+"api latency",
+"how did you improve api",
+"backend performance",
+"25%",
+"modular architecture"
+]
+},
+{
+"id": "edmo-crm",
+"title": "Slate CRM automation",
+"text": "Shivansh designed and automated Slate CRM workflows at EDMO, reducing manual data processing by 40%. This improved advisor productivity.",
+"tags": [
+"crm",
+"slate",
+"automation",
+"manual",
+"data",
+"processing",
+"advisor",
+"productivity",
+"workflow",
+"40%"
+],
+"aliases": [
+"slate crm",
+"crm",
+"workflow automation",
+"automation",
+"manual work",
+"40%",
+"advisor productivity",
+"process automation"
+]
+},
+{
+"id": "edmo-data",
+"title": "Databricks and Tableau at EDMO",
+"text": "Shivansh drives data-informed engineering decisions at EDMO with Databricks and Tableau.",
+"tags": [
+"databricks",
+"tableau",
+"data",
+"analytics",
+"decisions",
+"bi",
+"dashboards"
+],
+"aliases": [
+"databricks",
+"tableau",
+"data analytics",
+"data driven",
+"bi tools",
+"data engineering",
+"dashboards"
+]
+},
+{
+"id": "edmo-leadership",
+"title": "Code reviews and mentoring",
+"text": "Shivansh leads code reviews at EDMO. He also mentors engineering interns.",
+"tags": [
+"code",
+"review",
+"reviews",
+"mentor",
+"mentoring",
+"interns",
+"leadership",
+"lead",
+"team"
+],
+"aliases": [
+"code reviews",
+"mentoring",
+"do you mentor",
+"leadership",
+"team lead",
+"lead interns",
+"managing people",
+"have you led"
+]
+},
+{
+"id": "edmo-analyzer",
+"title": "Interview Analyzer Platform",
+"text": "Shivansh built the Interview Analyzer Platform at EDMO end to end. It generates university-specific interview questions with AI and evaluates the interviews.",
+"tags": [
+"interview",
+"analyzer",
+"evaluation",
+"questions",
+"university",
+"ai",
+"platform",
+"edmo",
+"end-to-end"
+],
+"aliases": [
+"interview analyzer",
+"interview analyser",
+"interview platform",
+"ai interview questions",
+"evaluate interviews",
+"interview analyzer at edmo"
+]
+},
+{
+"id": "edmo-clients",
+"title": "Client-facing work",
+"text": "At EDMO, Shivansh joins calls and demos with university and client teams. He gathers client requirements and turns them into features. He supports customers by fixing the issues they report.",
+"tags": [
+"client",
+"customer",
+"demo",
+"calls",
+"requirements",
+"support",
+"communication",
+"teams",
+"facing",
+"stakeholders"
+],
+"aliases": [
+"client facing",
+"customer facing",
+"do you talk to clients",
+"demos",
+"requirements gathering",
+"customer support",
+"stakeholders",
+"communication skills",
+"customer experience"
+]
+},
+{
+"id": "stripe",
+"title": "Stripe",
+"text": "Shivansh has worked with Stripe integrations. He used Stripe for secure subscription billing in his AI Companion SaaS platform.",
+"tags": [
+"stripe",
+"payments",
+"integration",
+"billing",
+"subscription"
+],
+"aliases": [
+"payments",
+"stripe",
+"billing",
+"payment gateway",
+"do you know stripe"
+]
+},
+{
+"id": "secureblink",
+"title": "SecureBlink",
+"text": "Shivansh was a Front-End Developer Intern at SecureBlink in Noida from July 2024 - June 2025. He delivered Vue.js, Next.js and TypeScript interfaces for 1,000+ users. He built cross-platform desktop features with Electron.js.",
+"tags": [
+"secureblink",
+"intern",
+"internship",
+"frontend",
+"front-end",
+"vue",
+"nextjs",
+"typescript",
+"electron",
+"job",
+"experience",
+"noida"
+],
+"aliases": [
+"secure blink",
+"front end intern",
+"your internship",
+"internships",
+"desktop features",
+"electron",
+"vue experience",
+"what did you do at secureblink"
+]
+},
+{
+"id": "secureblink-refactor",
+"title": "SecureBlink refactoring and API testing",
+"text": "At SecureBlink, Shivansh refactored legacy components and validated 50+ API integrations. This reduced technical debt by 20% and improved performance by 15%.",
+"tags": [
+"refactor",
+"legacy",
+"technical",
+"debt",
+"performance",
+"components",
+"quality",
+"api",
+"integrations",
+"validated",
+"tested",
+"50+"
+],
+"aliases": [
+"technical debt",
+"refactoring",
+"legacy code",
+"api integrations",
+"api testing",
+"50+ apis",
+"validated apis",
+"20%",
+"15%"
+]
+},
+{
+"id": "pgvala",
+"title": "PgVala",
+"text": "Shivansh was a Front-End Developer Intern at PgVala, Remote, from Sep 2023 - Nov 2023. He engineered a React and FastAPI progressive web app (PWA) with Cloudflare Tunnels and JWT authentication. The app increased user engagement by 20%. He used Material UI and React Bootstrap.",
+"tags": [
+"pgvala",
+"intern",
+"internship",
+"react",
+"fastapi",
+"pwa",
+"progressive",
+"web",
+"app",
+"engagement",
+"material",
+"bootstrap",
+"cloudflare",
+"tunnels",
+"jwt",
+"job",
+"experience",
+"remote"
+],
+"aliases": [
+"pg vala",
+"pwa",
+"progressive web app",
+"engagement 20%",
+"first internship",
+"remote internship",
+"cloudflare tunnels",
+"jwt authentication"
+]
+},
+{
+"id": "hattyhood",
+"title": "Hattyhood",
+"text": "Shivansh was a Software Engineering Intern at Hattyhood, Remote, from Sep 2023 - Oct 2023. He delivered full-stack features using React, Node.js and MongoDB. He met project milestones 10% ahead of schedule.",
+"tags": [
+"hattyhood",
+"intern",
+"internship",
+"job",
+"experience",
+"react",
+"node",
+"mongodb",
+"full-stack",
+"milestones",
+"ahead",
+"schedule",
+"remote"
+],
+"aliases": [
+"hatty hood",
+"full stack features",
+"ahead of schedule",
+"software engineering intern",
+"10% ahead",
+"mern"
+]
+},
+{
+"id": "projects-overview",
+"title": "Projects overview",
+"text": "Shivansh's projects include AI Companion SaaS Platform, LLM Integration Engine (MERN-GPT) and Low-Latency Chat Application. He also built Notes, Dashboard Builder, VideoMeet, AI Interviewer and Chat with your documents. Interview Lab is a separate personal project, and the Interview Analyzer is his EDMO work.",
+"tags": [
+"projects",
+"portfolio",
+"side",
+"built",
+"personal",
+"list",
+"overview",
+"showcase"
+],
+"aliases": [
+"what projects have you built",
+"your projects",
+"side projects",
+"personal projects",
+"portfolio projects",
+"what have you built",
+"show me your work",
+"project list"
+]
+},
+{
+"id": "ai-companion",
+"title": "AI Companion SaaS Platform",
+"text": "AI Companion is a subscription-based AI platform built by Shivansh with Next.js 13, Prisma, MySQL and Tailwind CSS. Users chat with AI versions of famous personalities and interact with AI character models. It has secure subscription billing through Stripe, conversation history and advanced filtering. These features boosted engagement metrics by 25%. It has a demo video.",
+"tags": [
+"companion",
+"saas",
+"ai",
+"personalities",
+"chat",
+"subscription",
+"nextjs",
+"prisma",
+"mysql",
+"tailwind",
+"stripe",
+"billing",
+"history",
+"filtering",
+"engagement",
+"project",
+"demo"
+],
+"aliases": [
+"ai companion",
+"saas platform",
+"subscription app",
+"character ai",
+"chat with personalities",
+"prisma",
+"engagement 25%",
+"subscription billing project"
+]
+},
+{
+"id": "llm-engine",
+"title": "LLM Integration Engine (MERN-GPT)",
+"text": "LLM Integration Engine (MERN-GPT) is a full-stack conversational application built by Shivansh with React, Node.js, Express.js and MongoDB. It is integrated with OpenAI's GPT-3.5 Turbo model to process and generate instant conversational responses. It reduced query latency by 10%.",
+"tags": [
+"llm",
+"integration",
+"engine",
+"mern-gpt",
+"mern",
+"gpt",
+"openai",
+"gpt-3.5",
+"turbo",
+"conversational",
+"react",
+"node",
+"express",
+"mongodb",
+"project",
+"latency"
+],
+"aliases": [
+"mern gpt",
+"mern-gpt",
+"openai project",
+"gpt 3.5",
+"chatgpt app",
+"openai api",
+"mern stack project",
+"query latency"
+]
+},
+{
+"id": "chat-app",
+"title": "Low-Latency Chat Application",
+"text": "Low-Latency Chat Application is a real-time messaging project by Shivansh. It is built with React, Node.js, WebSockets, MongoDB and the MERN stack. Messaging latency is under one second.",
+"tags": [
+"low-latency",
+"chat",
+"application",
+"websockets",
+"real-time",
+"messaging",
+"mern",
+"react",
+"node",
+"mongodb",
+"project",
+"latency",
+"under",
+"one",
+"second",
+"sub-second"
+],
+"aliases": [
+"websocket project",
+"real time chat",
+"realtime messaging",
+"chat app",
+"low latency chat",
+"websockets",
+"sub second latency"
+]
+},
+{
+"id": "notes-app",
+"title": "Notes app",
+"text": "Notes is a full-stack app by Shivansh with search, drafts that survive a refresh, and handling for two edits colliding. The front end is React and Vite, and the API is Express with MongoDB. It has a live demo.",
+"tags": [
+"notes",
+"notepad",
+"react",
+"vite",
+"express",
+"mongodb",
+"project",
+"live",
+"demo",
+"drafts",
+"search",
+"app"
+],
+"aliases": [
+"notes app",
+"note taking app",
+"notepad"
+]
+},
+{
+"id": "dashboard-builder",
+"title": "Dashboard Builder",
+"text": "Dashboard Builder by Shivansh lets you drag, resize and save dashboard blocks. It is built with PHP, MySQL and the Canvas API with no dependencies, and is live on Railway.",
+"tags": [
+"dashboard",
+"builder",
+"php",
+"mysql",
+"canvas",
+"drag",
+"resize",
+"project",
+"railway",
+"blocks"
+],
+"aliases": [
+"dashboard",
+"dashboard builder",
+"php project",
+"canvas api",
+"drag and drop"
+]
+},
+{
+"id": "video-meet",
+"title": "VideoMeet",
+"text": "VideoMeet by Shivansh is a meeting workspace built on WebRTC with React and Tailwind. It has a demo that needs no sign-up.",
+"tags": [
+"video",
+"meet",
+"meeting",
+"webrtc",
+"react",
+"tailwind",
+"project",
+"demo",
+"call",
+"conferencing"
+],
+"aliases": [
+"videomeet",
+"video call app",
+"video conferencing",
+"webrtc",
+"meeting app"
+]
+},
+{
+"id": "ai-interviewer",
+"title": "AI Interviewer",
+"text": "AI Interviewer is a project by Shivansh that takes an uploaded resume and writes the interview questions. It books the interview, runs it by voice and saves the transcript. It is built with Next.js, Node.js and Vapi.",
+"tags": [
+"interviewer",
+"interview",
+"resume",
+"voice",
+"vapi",
+"nextjs",
+"node",
+"project",
+"transcript",
+"questions",
+"books"
+],
+"aliases": [
+"ai interviewer",
+"voice interview",
+"interview bot",
+"mock interview app",
+"automated interviews"
+]
+},
+{
+"id": "interview-lab",
+"title": "Interview Lab",
+"text": "Interview Lab is a separate personal project of Shivansh. It is hosted on Netlify under the project name shivansh-interview-lab. It is not part of his EDMO work.",
+"tags": [
+"interview",
+"lab",
+"personal",
+"project",
+"netlify",
+"shivansh-interview-lab",
+"separate"
+],
+"aliases": [
+"interview lab",
+"interviewlab",
+"shivansh-interview-lab",
+"personal interview project"
+]
+},
+{
+"id": "doc-chat",
+"title": "Chat with your documents",
+"text": "Chat with your documents, a project by Shivansh, lets you upload PDFs and ask questions. The server keeps a claim only if its quote and numbers appear in the document. It uses Next.js, Express and Postgres with pgvector, Cloudflare Workers AI for embeddings and Groq for answers. It runs on free tiers and starts with one Docker command.",
+"tags": [
+"documents",
+"pdf",
+"chat",
+"rag",
+"pgvector",
+"postgres",
+"groq",
+"cloudflare",
+"citations",
+"quote",
+"project",
+"docker",
+"free",
+"embeddings",
+"upload"
+],
+"aliases": [
+"document chat",
+"chat with pdf",
+"pdf chat",
+"chat with documents",
+"rag project",
+"document qa",
+"cloudflare workers ai",
+"groq",
+"citations"
+]
+},
+{
+"id": "doc-chat-decisions",
+"title": "Document chat decisions",
+"text": "In the document chat project, Shivansh treats a wrong answer as worse than no answer, so the server checks quotes instead of trusting the model. Ownership is filtered in every query, with Postgres row-level security as a second layer. A new version of a document is fully processed and then swapped in at once. Deleting a document removes its file, chunks, embeddings and the answers that quoted it.",
+"tags": [
+"decisions",
+"tradeoffs",
+"privacy",
+"versions",
+"delete",
+"risks",
+"security",
+"row-level",
+"document",
+"chat"
+],
+"aliases": [
+"design decisions",
+"tradeoffs",
+"security",
+"row level security",
+"privacy",
+"data deletion",
+"versioning"
+]
+},
+{
+"id": "skills-languages",
+"title": "Programming languages",
+"text": "Shivansh's languages are JavaScript (ES6+), TypeScript, Python, Java, C++ and SQL. He is currently learning Go.",
+"tags": [
+"languages",
+"programming",
+"skills",
+"python",
+"javascript",
+"typescript",
+"java",
+"cpp",
+"c++",
+"sql",
+"go",
+"learning",
+"code"
+],
+"aliases": [
+"programming languages",
+"which languages",
+"languages you code in",
+"what languages do you know",
+"java",
+"c++",
+"javascript",
+"typescript",
+"python",
+"sql"
+]
+},
+{
+"id": "skills-go",
+"title": "Go (learning)",
+"text": "Shivansh is currently learning Go. His other languages are JavaScript (ES6+), TypeScript, Python, Java, C++ and SQL.",
+"tags": [
+"go",
+"golang",
+"learning",
+"currently",
+"language"
+],
+"aliases": [
+"do you know go",
+"golang",
+"go language",
+"are you learning anything",
+"currently learning",
+"learning go"
+]
+},
+{
+"id": "skills-frontend",
+"title": "Front-end skills",
+"text": "Shivansh's front-end skills are React.js, Next.js, Angular, Vue.js, Redux, HTML5, CSS3 and Tailwind CSS. He also uses JavaScript (ES6+), TypeScript, Material UI and React Bootstrap. He has about 2 years of React.js and Redux experience.",
+"tags": [
+"skills",
+"frontend",
+"front-end",
+"react",
+"nextjs",
+"angular",
+"vue",
+"redux",
+"html",
+"css",
+"tailwind",
+"ui",
+"web",
+"stack",
+"javascript"
+],
+"aliases": [
+"frontend",
+"front end",
+"ui frameworks",
+"react",
+"angular",
+"vue",
+"nextjs",
+"next.js",
+"redux",
+"tailwind",
+"html css",
+"web development",
+"do you know react",
+"do you know angular"
+]
+},
+{
+"id": "skills-backend",
+"title": "Back-end skills",
+"text": "Shivansh's back-end skills are Node.js, NestJS, Express.js, FastAPI, REST APIs, WebSockets and JWT authentication. He also works with OpenAPI, caching, system design and API testing. He uses Prisma and Mongoose.",
+"tags": [
+"skills",
+"backend",
+"back-end",
+"node",
+"nestjs",
+"express",
+"fastapi",
+"rest",
+"apis",
+"websockets",
+"jwt",
+"openapi",
+"caching",
+"system",
+"design",
+"api",
+"testing",
+"server"
+],
+"aliases": [
+"backend",
+"back end",
+"server side",
+"node",
+"nodejs",
+"nestjs",
+"express",
+"fastapi",
+"rest api",
+"websockets",
+"system design",
+"jwt",
+"do you know node",
+"apis",
+"microservices",
+"architecture"
+]
+},
+{
+"id": "skills-python",
+"title": "Python frameworks",
+"text": "Shivansh uses Python with FastAPI, Flask or Django, LangChain, LlamaIndex, Pandas, NumPy and scikit-learn. He has about 2 years of professional Python experience.",
+"tags": [
+"python",
+"fastapi",
+"flask",
+"django",
+"langchain",
+"llamaindex",
+"pandas",
+"numpy",
+"scikit-learn",
+"frameworks",
+"libraries"
+],
+"aliases": [
+"python",
+"flask",
+"django",
+"langchain",
+"llamaindex",
+"pandas",
+"numpy",
+"scikit learn",
+"sklearn",
+"python frameworks"
+]
+},
+{
+"id": "skills-ai",
+"title": "AI and LLM skills",
+"text": "Shivansh's AI skills are multi-agent systems, system orchestration, chatbots, voicebots, SMS bots, LLM integration and retrieval-augmented generation (RAG). He also lists prompt engineering, evaluations (evals), guardrails, Vapi and Langfuse. He works with LangChain, LlamaIndex, PyTorch, scikit-learn and NLP.",
+"tags": [
+"skills",
+"ai",
+"llm",
+"rag",
+"agents",
+"agentic",
+"machine",
+"learning",
+"pytorch",
+"nlp",
+"prompt",
+"engineering",
+"ml",
+"langchain",
+"llamaindex"
+],
+"aliases": [
+"ai skills",
+"machine learning",
+"ml",
+"nlp",
+"pytorch",
+"deep learning",
+"llm skills",
+"do you know ai",
+"artificial intelligence",
+"generative ai",
+"genai",
+"do you know llm",
+"ai experience",
+"natural language processing",
+"scikit-learn"
+]
+},
+{
+"id": "skills-vector",
+"title": "Vector databases and embeddings",
+"text": "Shivansh has used the vector search tools pgvector, Pinecone and FAISS. He builds RAG pipelines with them.",
+"tags": [
+"vector",
+"database",
+"vectordb",
+"pgvector",
+"pinecone",
+"faiss",
+"embeddings",
+"similarity",
+"search",
+"rag"
+],
+"aliases": [
+"vector db",
+"vector database",
+"vector databases",
+"vector store",
+"embeddings",
+"pgvector",
+"pinecone",
+"faiss",
+"similarity search",
+"semantic search"
+]
+},
+{
+"id": "skills-data",
+"title": "Data and database skills",
+"text": "Shivansh's data skills are PostgreSQL, MySQL, MongoDB, SQL, NoSQL, Prisma, pgvector, Pinecone, Databricks and Tableau. He also uses Pandas and NumPy.",
+"tags": [
+"skills",
+"data",
+"databases",
+"database",
+"sql",
+"postgres",
+"postgresql",
+"mysql",
+"mongodb",
+"nosql",
+"prisma",
+"databricks",
+"tableau",
+"pandas",
+"numpy"
+],
+"aliases": [
+"databases",
+"database",
+"postgres",
+"mongodb",
+"mysql",
+"sql",
+"nosql",
+"data skills",
+"data tools",
+"do you know sql",
+"do you know mongodb"
+]
+},
+{
+"id": "skills-cloud",
+"title": "Cloud and DevOps skills",
+"text": "Shivansh's cloud and DevOps skills are AWS, GCP, Azure, Docker, Git, CI/CD pipelines and Cloudflare Tunnels. He has used AWS EC2 and S3 at SecureBlink and in personal projects. EDMO was mainly on GCP.",
+"tags": [
+"aws",
+"gcp",
+"azure",
+"cloud",
+"docker",
+"devops",
+"ci",
+"cd",
+"git",
+"cloudflare",
+"tunnels",
+"ec2",
+"s3",
+"deploy",
+"infrastructure"
+],
+"aliases": [
+"cloud",
+"devops",
+"aws",
+"gcp",
+"azure",
+"docker",
+"ci/cd",
+"cicd",
+"git",
+"google cloud",
+"amazon web services",
+"deployment",
+"do you know docker",
+"do you know azure",
+"do you know aws"
+]
+},
+{
+"id": "skills-tools",
+"title": "Tools and platforms",
+"text": "Shivansh's tools include Git, Docker, Electron.js, Slate CRM, Stripe, Databricks and Tableau. He uses Claude Code and Codex as daily tools.",
+"tags": [
+"tools",
+"platforms",
+"electron",
+"slate",
+"stripe",
+"databricks",
+"tableau",
+"git",
+"docker",
+"claude",
+"code",
+"codex",
+"ide"
+],
+"aliases": [
+"tools",
+"tooling",
+"tech stack",
+"what tools do you use",
+"dev tools",
+"electron.js",
+"stack",
+"technologies"
+]
+},
+{
+"id": "skills-ai-coding-tools",
+"title": "AI coding tools",
+"text": "Shivansh uses Claude Code and Codex as daily tools.",
+"tags": [
+"claude",
+"code",
+"codex",
+"ai",
+"coding",
+"assistants",
+"copilot",
+"daily",
+"tools"
+],
+"aliases": [
+"claude code",
+"codex",
+"ai coding tools",
+"do you use ai to code",
+"copilot",
+"cursor",
+"ai assistants",
+"do you use claude",
+"do you use chatgpt",
+"ai pair programming"
+]
+},
+{
+"id": "skills-testing",
+"title": "Testing and architecture",
+"text": "Shivansh has experience with API testing, API integration testing and Micro-frontend Architecture. He validated 50+ API integrations at SecureBlink.",
+"tags": [
+"testing",
+"api",
+"integration",
+"testing",
+"quality",
+"micro-frontend",
+"architecture"
+],
+"aliases": [
+"testing",
+"api testing",
+"unit testing",
+"micro frontend",
+"microfrontend",
+"qa"
+]
+},
+{
+"id": "education",
+"title": "Education",
+"text": "Shivansh studied for a B.Tech in Artificial Intelligence and Data Science at the University School of Automation and Robotics (USAR), GGSIPU EDC, Delhi, from 2021 to 2025, with a CGPA of 8.3, and graduated in May 2025.",
+"tags": [
+"education",
+"degree",
+"college",
+"university",
+"btech",
+"b.tech",
+"cgpa",
+"graduated",
+"study",
+"ggsipu",
+"usar",
+"school",
+"gpa"
+],
+"aliases": [
+"where did you study",
+"degree",
+"college",
+"university",
+"what is your degree",
+"qualification",
+"education",
+"cgpa",
+"gpa",
+"graduation",
+"btech",
+"b.tech",
+"ggsipu",
+"usar",
+"alma mater",
+"studied",
+"marks",
+"grades"
+]
+},
+{
+"id": "hackathon",
+"title": "iSchoolConnect Hackathon, 1st Prize",
+"text": "Shivansh won 1st Prize at the iSchoolConnect Internal Hackathon in July 2025. He led a team of interns to build and deploy an AI-powered technical solution.",
+"tags": [
+"hackathon",
+"award",
+"prize",
+"won",
+"winner",
+"first",
+"ischoolconnect",
+"internal",
+"1st",
+"interns",
+"led",
+"achievement",
+"win"
+],
+"aliases": [
+"did you win a hackathon",
+"hackathon win",
+"won a hackathon",
+"awards",
+"achievements",
+"prizes",
+"1st prize",
+"first prize",
+"hackathons",
+"competitions",
+"accomplishments",
+"recognition",
+"did you lead a team",
+"team lead hackathon"
+]
+},
+{
+"id": "hackathon-gih",
+"title": "The Great Indian Hackathon",
+"text": "Shivansh was a Top 10 finalist out of 200 at The Great Indian Hackathon in Jabalpur in April 2023. He competed as a Web Developer.",
+"tags": [
+"hackathon",
+"great",
+"indian",
+"jabalpur",
+"finalist",
+"top",
+"10",
+"200",
+"web",
+"developer",
+"2023",
+"achievement",
+"competition"
+],
+"aliases": [
+"great indian hackathon",
+"jabalpur",
+"top 10",
+"finalist",
+"hackathon 2023",
+"other hackathon"
+]
+},
+{
+"id": "languages",
+"title": "Spoken languages",
+"text": "Shivansh is fully proficient in English and Hindi.",
+"tags": [
+"language",
+"languages",
+"english",
+"hindi",
+"speak",
+"spoken",
+"proficient"
+],
+"aliases": [
+"spoken languages",
+"do you speak hindi",
+"do you speak english",
+"english",
+"hindi",
+"which languages do you speak"
+]
+},
+{
+"id": "location",
+"title": "Location",
+"text": "Shivansh is based in Ghaziabad (Delhi NCR), India. He works at EDMO in Noida, India.",
+"tags": [
+"location",
+"where",
+"based",
+"live",
+"city",
+"india",
+"ghaziabad",
+"noida",
+"delhi",
+"ncr"
+],
+"aliases": [
+"where are you based",
+"where do you live",
+"city",
+"delhi ncr",
+"noida",
+"ghaziabad",
+"which city",
+"relocate",
+"remote"
+]
+},
+{
+"id": "why-hire",
+"title": "Why hire Shivansh",
+"text": "Shivansh is a full-stack engineer who builds the AI too, and he ships products end to end. At EDMO he cut multi-agent reply time from 30-45 seconds to 4-10 seconds. He engineers Angular and Next.js modules for 1,000+ users, and his Slate CRM automation reduced manual data processing by 40%.",
+"tags": [
+"hire",
+"strengths",
+"why",
+"candidate",
+"value",
+"impact",
+"results"
+],
+"aliases": [
+"why should we hire you",
+"why should we hire him",
+"why hire you",
+"what makes you stand out",
+"your strengths"
+]
+},
+{
+"id": "contact",
+"title": "Contact",
+"text": "The quickest way to reach Shivansh is email at shivansh.vrma.10@gmail.com. His GitHub is github.com/shivansh-verma13, his LinkedIn is linkedin.com/in/shivansh-verma-650a92222 and his portfolio is shivansh-verma-portfolio.netlify.app.",
+"tags": [
+"contact",
+"email",
+"reach",
+"hire",
+"github",
+"linkedin",
+"message",
+"connect",
+"portfolio",
+"social",
+"links"
+],
+"aliases": [
+"email",
+"contact",
+"github",
+"linkedin",
+"portfolio",
+"website",
+"links",
+"social media",
+"get in touch",
+"how to reach you",
+"hire you"
+]
+},
+{
+"id": "this-site",
+"title": "How this assistant works",
+"text": "This assistant runs in your browser. A router uses plain rules first, then a retriever ranks passages from his résumé and project notes. A writer picks the matching sentences from those passages. A checker drops any sentence whose numbers are not in the sources. It only answers questions about Shivansh. Nothing you type is sent to a server and no paid API is used.",
+"tags": [
+"assistant",
+"site",
+"website",
+"agent",
+"model",
+"browser",
+"free",
+"private",
+"privacy",
+"chatbot"
+],
+"aliases": [
+"is this chatgpt",
+"is my data sent",
+"privacy"
+]
+}
+]
