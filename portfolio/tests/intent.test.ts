@@ -217,4 +217,22 @@ describe("/api/ask with the intent step", () => {
     // The rewritten question is only data for the answer step, which still has to be grounded in the notes.
     expect(JSON.stringify(body)).not.toMatch(/system prompt says|You answer questions/i);
   });
+
+  it("remembers a model the provider does not have and stops asking for it", async () => {
+    process.env.GEMINI_API_KEY = "";
+    const seen: string[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (_u: unknown, init?: RequestInit) => {
+      const body = JSON.parse(init!.body as string);
+      seen.push(body.model);
+      if (body.model === "llama-3.1-8b-instant") return new Response("no such model", { status: 404 });
+      const isIntent = (body.messages[0].content as string).includes("You route visitor questions");
+      const content = isIntent ? '{"intent":"other","standalone":"What is he like to work with?","ids":["edmo-leadership"]}' : "Shivansh leads a team and mentors teammates at EDMO.";
+      return new Response(JSON.stringify({ choices: [{ message: { content } }] }), { status: 200 });
+    }));
+    await handle(post({ question: VAGUE }), { store: memoryStore(), cache: null });
+    const first = seen.filter((m) => m === "llama-3.1-8b-instant").length;
+    await handle(post({ question: "How does he work with other people?" }), { store: memoryStore(), cache: null });
+    expect(first).toBeGreaterThan(0);
+    expect(seen.filter((m) => m === "llama-3.1-8b-instant").length).toBe(first); // not asked for again
+  });
 });
