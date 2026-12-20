@@ -172,3 +172,5 @@ main:focus{outline:none}
 #askform.nudge{animation:nudge .35s ease}
 @keyframes nudge{20%{transform:translateX(-5px)}60%{transform:translateX(5px)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){#a.thinking::after{content:"..."}}
+
+.skillrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;max-width:560px}.sk-chip{border:2px solid #1A1A2E;border-radius:999px;padding:5px 14px;font-size:15px;font-weight:600}.sk-chip.ai{background:#1A1A2E;color:#fff}

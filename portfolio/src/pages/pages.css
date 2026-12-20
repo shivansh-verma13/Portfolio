@@ -172,3 +172,5 @@
 .sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .sk .cover{box-shadow:0 0 0 2px #6C65C9}
 .ct:first-child{justify-content:space-between}
+
+.skills{display:grid;gap:18px;padding:26px 28px;margin:0 0 26px}.skills strong{display:block;font-size:20px;margin-bottom:10px}

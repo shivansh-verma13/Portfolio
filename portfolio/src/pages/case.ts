@@ -47,7 +47,7 @@ const STUDIES: Record<string, Study> = {
     facts: [["Front end", "React and Vite, on Netlify"], ["API", "Express with MongoDB, on Render"], ["Try it", "<a class=\"ul\" href=\"https://nottepaddapp.netlify.app/\" target=\"_blank\" rel=\"noopener noreferrer\">Live demo with a sample notebook</a>"], ["Cover art", "A drawn sketch, not a screenshot"]],
     band: "sketch",
     stepsTitle: "What it does",
-    steps: [["Write and format", "Rich-text formatting is saved with each note."], ["Add from PDFs", "Drop in a PDF and choose the pages to add. Your browser reads the file."], ["Find in notes", "Search selected notes, pin a quote and jump back to its source."], ["Edits that collide", "A revision check catches two edits at once, and drafts survive a refresh."]],
+    steps: [["Write and format", "Rich-text formatting is saved with each note."], ["Add from PDFs", "Drop in a PDF and choose the pages to add. Your browser reads the file."], ["Find in notes", "Search selected notes, pin a quote and jump back to its source."], ["Edits that collide", "A revision check catches two edits at once, and drafts survive a refresh."], ["AI you approve", "In the review account, an AI helper answers questions or summarizes PDF text from excerpts you approve first."]],
     next: { title: "Interview Analyzer", text: "The platform I built end to end at EDMO.", href: "#/work/interview-analyzer", cta: "Read it" },
   },
 };
