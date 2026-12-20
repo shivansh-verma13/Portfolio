@@ -14,9 +14,9 @@ const WINDOW = `<div class="win" role="group" aria-label="Ask about my work"><di
 <div style="min-height:52px;display:flex;justify-content:flex-end"><div id="q" style="background:#FF9DBA;color:#1A1A2E;border-radius:26px 26px 6px 26px;padding:14px 22px;font-size:20px;font-weight:600;min-height:26px"></div></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap" aria-hidden="true"><span class="agent">Router</span><span class="agent">Retriever</span><span class="agent">Writer</span><span class="agent">Checker</span></div>
 <div id="a" aria-live="polite" style="background:#E3F3FF;color:#1A1A2E;border-radius:26px 26px 26px 6px;padding:18px 22px;font-size:20px;line-height:1.45;font-weight:500;min-height:96px"></div>
-<div id="askmeta" class="askmeta"></div>
-<form id="askform" style="border:2px solid #1A1A2E;border-radius:999px;padding:14px 22px;font-size:18px;color:#5A5A70;display:flex;justify-content:space-between;align-items:center;gap:12px"><input id="askin" class="askin" type="text" maxlength="300" placeholder="Ask about my work" aria-label="Ask about my work" autocomplete="off"><button id="asksend" class="asksend" type="submit">Send</button></form>
 <div id="askchips" class="askchips"></div>
+<form id="askform" style="border:2px solid #1A1A2E;border-radius:999px;padding:14px 22px;font-size:18px;color:#5A5A70;display:flex;justify-content:space-between;align-items:center;gap:12px"><input id="askin" class="askin" type="text" maxlength="300" placeholder="Ask about my work" aria-label="Ask about my work" autocomplete="off"><button id="asksend" class="asksend" type="submit">Send</button></form>
+<div id="askmeta" class="askmeta"></div>
 <span id="askcap" style="font-size:15px;color:#5A5A70">Sample exchanges. Ask your own question above.</span>
 </div>`;
 

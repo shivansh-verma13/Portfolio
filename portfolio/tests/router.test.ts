@@ -23,7 +23,7 @@ describe("router", () => {
     }
   });
   it("retrieves for normal questions", () => {
-    for (const q of ["How fast is your assistant?", "Do you know AWS?", "Do you know Python?", "Did you build email bots?"]) {
+    for (const q of ["How fast is the EDMO assistant?", "Do you know AWS?", "Does he know Python?", "Did you build email bots?"]) {
       expect(route(q).kind, q).toBe("retrieve");
     }
   });

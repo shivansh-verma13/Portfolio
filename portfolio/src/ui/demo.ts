@@ -1,8 +1,8 @@
 import { reduce } from "./dom";
 
 const SCRIPT: [question: string, answer: string][] = [
-  ["How fast is your assistant?", "After I rebuilt it around an orchestrator, replies went from 30 to 45 seconds down to 4 to 10 seconds."],
-  ["What did you build at EDMO?", "Chat, voice and SMS assistants, plus Angular, Next.js and NestJS features."],
+  ["How fast is the EDMO assistant?", "After I rebuilt it around an orchestrator, replies went from 30 to 45 seconds down to 4 to 10 seconds."],
+  ["What did he build at EDMO?", "Chat, voice and SMS assistants, plus Angular, Next.js and NestJS features."],
   ["Do you build full stack?", "Yes. Notes is mine end to end: a React front end, an Express and MongoDB API, and a release gate that checks CI before deploy."],
 ];
 

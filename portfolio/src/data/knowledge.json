@@ -797,7 +797,7 @@
 {
 "id": "projects-overview",
 "title": "Projects overview",
-"text": "Shivansh's projects include AI Companion SaaS Platform, LLM Integration Engine (MERN-GPT) and Low-Latency Chat Application. He also built Notes, Dashboard Builder, VideoMeet, AI Interviewer and Chat with your documents. Interview Lab is a separate personal project, and the Interview Analyzer is his EDMO work.",
+"text": "Shivansh's projects include AI Companion SaaS Platform, LLM Integration Engine (MERN-GPT) and Low-Latency Chat Application. He also built Notes, VideoMeet, AI Interviewer and Chat with your documents. Interview Lab is a separate personal project, and the Interview Analyzer is his EDMO work.",
 "tags": [
 "projects",
 "portfolio",
@@ -889,7 +889,7 @@
 {
 "id": "chat-app",
 "title": "Low-Latency Chat Application",
-"text": "Low-Latency Chat Application is a real-time messaging project by Shivansh. It is built with React, Node.js, WebSockets, MongoDB and the MERN stack. Messaging latency is under one second.",
+"text": "Real-time chat app is a messaging project by Shivansh. It is built with React and Tailwind CSS on the front end, with Node.js, WebSockets and MongoDB behind it, and it supports emoji. Messaging latency is under one second.",
 "tags": [
 "low-latency",
 "chat",
@@ -909,13 +909,16 @@
 "sub-second"
 ],
 "aliases": [
-"websocket project",
+"chat app",
+"emoji",
+"low latency chat",
+"mern chat",
 "real time chat",
 "realtime messaging",
-"chat app",
-"low latency chat",
-"websockets",
-"sub second latency"
+"sub second latency",
+"tailwind chat",
+"websocket project",
+"websockets"
 ]
 },
 {
@@ -948,36 +951,6 @@
 "pdf notes",
 "rich text",
 "sample notebook"
-]
-},
-{
-"id": "dashboard-builder",
-"title": "Dashboard Builder",
-"text": "Dashboard Builder by Shivansh is a design-tool-style workspace where you add, move, resize and save dashboard blocks. It has rich-text blocks, image upload with type and size checks, and bar and line charts drawn on the HTML5 Canvas, with an inspector for position, size and appearance. It is plain PHP with MySQL and no dependencies, and keeps a local draft if the database is unavailable.",
-"tags": [
-"dashboard",
-"builder",
-"php",
-"mysql",
-"canvas",
-"drag",
-"resize",
-"project",
-"railway",
-"blocks"
-],
-"aliases": [
-"bar chart",
-"canvas api",
-"charts",
-"dashboard",
-"dashboard builder",
-"drag and drop",
-"image upload",
-"line chart",
-"mysql",
-"php project",
-"rich text"
 ]
 },
 {

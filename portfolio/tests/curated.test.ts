@@ -26,7 +26,7 @@ describe("ready-made answers", () => {
   it("serves them instantly without calling any network service", async () => {
     const f = vi.fn(async () => new Response("{}"));
     vi.stubGlobal("fetch", f);
-    const a = await ask("Do you know Python?");
+    const a = await ask("Does he know Python?");
     expect(a.writer).toBe("curated");
     expect(a.text).toMatch(/Python/);
     expect(a.sources.map((s) => s.id)).toContain("skills-python");

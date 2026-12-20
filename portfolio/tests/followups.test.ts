@@ -26,12 +26,12 @@ describe("follow-up pills", () => {
     expect(skills.map((q) => BANK.find((b) => b.q === q)?.id ?? "").filter((id) => id.startsWith("skills")).length).toBeGreaterThanOrEqual(2);
   });
   it("never offer the question just asked or one already asked", () => {
-    const asked = ["How much did you reduce latency?", "Where do you work?"];
+    const asked = ["How much did he reduce latency?", "Where does he work?"];
     const pills = followUps(["edmo-speed"], asked);
     for (const a of asked) expect(pills).not.toContain(a);
   });
   it("always give three pills, even after a refusal", async () => {
-    for (const q of ["What is the weather?", "Why should we hire him?", "How fast is your assistant?"]) {
+    for (const q of ["What is the weather?", "Why should we hire him?", "How fast is the EDMO assistant?"]) {
       const a = await ask(q);
       expect(a.followups, q).toHaveLength(3);
       expect(new Set(a.followups).size).toBe(3);
