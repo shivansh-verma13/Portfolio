@@ -61,11 +61,14 @@ export function initAsk(root: ParentNode = document, trace?: Trace): () => void 
     });
   }
 
-  function showMeta(sources: { title: string }[], kept: number, dropped: number, showChecks: boolean, ai = false): void {
+  function showMeta(sources: { title: string }[], kept: number, dropped: number, showChecks: boolean, ai = false, detail?: { via?: string; ms?: number; trace?: string; cached?: boolean }): void {
     if (ai) {
       const tag = document.createElement("span");
       tag.className = "checked";
       tag.textContent = "Written by an AI model from my notes";
+      const bits = [detail?.cached ? "saved answer" : detail?.via?.split(":")[1], detail?.ms !== undefined ? `${(detail.ms / 1000).toFixed(1)}s` : "", detail?.trace ? `trace ${detail.trace}` : ""].filter(Boolean);
+      if (bits.length) tag.title = bits.join(" · ");
+      tag.dataset.trace = bits.join(" · ");
       meta.append(tag);
     }
     for (const s of sources) {
@@ -106,7 +109,7 @@ export function initAsk(root: ParentNode = document, trace?: Trace): () => void 
       await typeOut(answer.text);
       asked.push(question);
       renderChips(answer.followups);
-      showMeta(answer.sources, answer.checks.kept, answer.checks.dropped, answer.checks.dropped > 0, answer.writer === "ai");
+      showMeta(answer.sources, answer.checks.kept, answer.checks.dropped, answer.checks.dropped > 0, answer.writer === "ai", answer.ai);
     } catch {
       a.classList.remove("caret");
       a.textContent = "Something went wrong. Try again.";

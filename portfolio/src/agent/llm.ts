@@ -30,30 +30,55 @@ const LABEL = /\bNOTES\b/; // the prompt's own label, in capitals; the word "Not
 const EMAIL = /[\w.+-]+@[\w-]+\.[\w.-]+/g;
 const URL = /(?:https?:\/\/|www\.)\S+|\b[\w-]+\.(?:com|app|io|dev|in|org|net)\b\S*/gi;
 const PHONE = /\+?\d[\d\s-]{8,}\d/;
+const MIN_GROUNDED = 0.5;
+/** Bump when the checks above change, so answers cached under the old rules are not reused. */
+export const CHECK_VERSION = 2;
+/** Everyday words an honest answer needs even when the notes do not use them. */
+const PLAIN = new Set(
+  "yes no know known knows proficient deliver delivered core among during experience experienced work worked works working use used uses using have has had about also notes note email directly ask information specific specifically mention mentioned list listed include includes including part skill skills tool tools project projects familiar".split(" ")
+);
 const COMPLETE = /[.!?]["')\]]*$/;
+
+export type Verdict = { ok: true; text: string } | { ok: false; reason: string };
+const no = (reason: string): Verdict => ({ ok: false, reason });
 
 /**
  * Accepts a model's draft only if it is safe to show: complete sentences, no numbers, emails or links that
  * are not in the notes, no filler praise, no talk about itself or its rules, and about what was asked.
- * Returns null when it should be thrown away (the caller then uses the built-in writer).
+ * Says why when it throws one away (the caller then uses the built-in writer).
  */
-export function validateAi(draft: string, question: string, top: Passage[]): string | null {
+export function checkAi(draft: string, question: string, top: Passage[]): Verdict {
   const clean = draft.replace(/[*_`#>]+/g, "").replace(/\s+/g, " ").trim();
-  if (!clean || clean.length > MAX_ANSWER_CHARS * 2) return null;
+  if (!clean) return no("empty");
+  if (clean.length > MAX_ANSWER_CHARS * 2) return no("too-long");
   const sentences = splitSentences(clean);
   const whole = sentences.length && !COMPLETE.test(sentences[sentences.length - 1]) ? sentences.slice(0, -1) : sentences;
   const text = whole.slice(0, MAX_SENTENCES).join(" ");
-  if (!text || text.length > MAX_ANSWER_CHARS) return null;
-  if (LEAK.test(text) || LABEL.test(text) || PHONE.test(text)) return null;
+  if (!text) return no("unfinished");
+  if (text.length > MAX_ANSWER_CHARS) return no("too-long");
+  if (LEAK.test(text) || LABEL.test(text)) return no("leak");
+  if (PHONE.test(text)) return no("phone");
   const source = top.map((p) => `${p.title} ${p.text}`).join(" ");
   const sourceLower = source.toLowerCase();
   const seen = new Set(numbers(source));
-  if (!numbers(text).every((n) => seen.has(n))) return null;
+  if (!numbers(text).every((n) => seen.has(n))) return no("number");
   for (const found of [...(text.match(EMAIL) ?? []), ...(text.match(URL) ?? [])]) {
-    if (!sourceLower.includes(found.toLowerCase().replace(/[.,;:]+$/, ""))) return null;
+    if (!sourceLower.includes(found.toLowerCase().replace(/[.,;:]+$/, ""))) return no("link");
   }
   const vocab = new Set(tokenize(source));
-  if (tokenize(text).some((t) => FILLER.has(t) && !vocab.has(t))) return null;
-  if (!onTopic(question, text)) return null;
-  return text;
+  const asked = new Set(tokenize(question));
+  // One stray praise word is tolerated (the visitor may have used it: "is he strong in Python?"); a pile is not.
+  if (tokenize(text).filter((t) => FILLER.has(t) && !vocab.has(t) && !asked.has(t)).length >= 2) return no("filler");
+  // Most of what is said must come from the notes or the question, so an invented claim cannot slip through.
+  const words = tokenize(text).filter((t) => !PLAIN.has(t));
+  const known = words.filter((t) => vocab.has(t) || asked.has(t)).length;
+  if (words.length >= 4 && known / words.length < MIN_GROUNDED) return no("ungrounded");
+  if (!onTopic(question, text)) return no("off-topic");
+  return { ok: true, text };
+}
+
+/** Same check, returning just the text or null. */
+export function validateAi(draft: string, question: string, top: Passage[]): string | null {
+  const v = checkAi(draft, question, top);
+  return v.ok ? v.text : null;
 }

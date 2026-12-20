@@ -163,6 +163,8 @@ describe("page side", () => {
 });
 
 const GOOD = "Shivansh cut the EDMO assistant's reply time from 30-45 seconds to 4-10 seconds.";
+type Ev = { evt: string; kind?: string; draft?: string; result?: number };
+const evs = (lines: string[]): Ev[] => lines.flatMap((l) => JSON.parse(l).events as Ev[]);
 const urlOf = (c: unknown) => String((c as [string])[0]);
 
 describe("cache, backup provider and cool-down", () => {
@@ -256,5 +258,66 @@ describe("cache, backup provider and cool-down", () => {
     expect(sent.model).toBe("gemini-3.1-flash-lite");
     expect(sent.reasoning_effort).toBe("low");
     expect(sent.max_tokens).toBeGreaterThanOrEqual(700);
+  });
+  it("writes one structured trace line per request, with the same id in the response", async () => {
+    vi.stubGlobal("fetch", modelSays(GOOD));
+    const lines: string[] = [];
+    const body = await (await handle(post({ question: Q }), { store: memoryStore(), cache: null, log: (l) => lines.push(l) })).json();
+    const parsed = lines.map((l) => JSON.parse(l));
+    expect(lines).toHaveLength(1);
+    const ask = parsed[0];
+    expect(ask.id).toBe(body.trace.id);
+    expect(ask.outcome).toBe("model");
+    expect(ask.via).toMatch(/^primary:/);
+    expect(typeof ask.ms).toBe("number");
+    expect(ask.events.some((l: { evt: string; result: number }) => l.evt === "provider" && l.result === 200)).toBe(true);
+    expect(lines.join("\n")).not.toMatch(/groq-key|test-key/);
+  });
+  it("logs a quota warning when a provider is out of quota, and when the daily cap is hit", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("slow down", { status: 429 })));
+    const lines: string[] = [];
+    await handle(post({ question: Q }), { store: memoryStore(), cache: null, log: (l) => lines.push(l) });
+    expect(evs(lines).some((l) => l.evt === "quota" && l.kind === "provider-limit")).toBe(true);
+    expect(JSON.parse(lines[0]).alert).toBe("provider-limit");
+    process.env.DAILY_CAP = "1";
+    const lines2: string[] = [];
+    const store = memoryStore();
+    vi.stubGlobal("fetch", modelSays(GOOD));
+    await handle(post({ question: Q }), { store, cache: null, log: () => {} });
+    await handle(post({ question: "Do you know Python deeply?" }), { store, cache: null, log: (l) => lines2.push(l) });
+    delete process.env.DAILY_CAP;
+    expect(evs(lines2).some((l) => l.evt === "quota" && l.kind === "daily-cap")).toBe(true);
+  });
+  it("logs a rejected draft with the reason, tries the next model, and reports why when all are rejected", async () => {
+    vi.stubGlobal("fetch", modelSays("Shivansh cut it to 2 seconds."));
+    const lines: string[] = [];
+    const body = await (await handle(post({ question: Q }), { store: memoryStore(), cache: null, log: (l) => lines.push(l) })).json();
+    expect(body.reason).toBe("rejected");
+    expect(body.why).toBe("number");
+    const rej = evs(lines).filter((l) => l.evt === "rejected");
+    expect(rej.length).toBe(1); // one rejection per provider; only one provider is set here
+    expect(rej[0].draft).toMatch(/2 seconds/);
+  });
+  it("flags a rejected API key in the log", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("bad key", { status: 401 })));
+    const lines: string[] = [];
+    await handle(post({ question: Q }), { store: memoryStore(), cache: null, log: (l) => lines.push(l) });
+    expect(evs(lines).some((l) => l.evt === "quota" && l.kind === "key-rejected")).toBe(true);
+  });
+  it("rejects an invented claim, accepts a grounded one, and tolerates one stray praise word", async () => {
+    const { checkAi } = await import("../src/agent/llm");
+    const { getPassage } = await import("../src/agent/retriever");
+    const top = ["skills-data", "skills-python"].map((id) => getPassage(id)!);
+    const invented = "Shivansh previously founded a Python startup that was acquired by Google for millions of dollars.";
+    expect(checkAi(invented, "Does he know Python?", top)).toEqual({ ok: false, reason: "ungrounded" });
+    const typescript = "Shivansh is proficient in TypeScript and has used it to deliver interfaces for over 1,000 users during his internship at SecureBlink. He also includes it among his core programming languages.";
+    const tsTop = ["secureblink", "skills-frontend", "languages-programming"].map((id) => getPassage(id)).filter(Boolean) as NonNullable<ReturnType<typeof getPassage>>[];
+    expect(checkAi(typescript, "Is he good with TypeScript?", tsTop).ok).toBe(true);
+    const fine = "Shivansh has Tableau among his data skills, alongside Databricks, Pandas and NumPy.";
+    expect(checkAi(fine, "Does he know Tableau well?", top).ok).toBe(true);
+    const oneStray = "Yes, Shivansh is proficient with Python and uses FastAPI, Flask or Django.";
+    expect(checkAi(oneStray, "Is he good with Python?", top).ok).toBe(true);
+    const pile = "Shivansh showcases robust, innovative and impressive expertise with Python frameworks.";
+    expect(checkAi(pile, "Is he good with Python?", top)).toEqual({ ok: false, reason: "filler" });
   });
 });
