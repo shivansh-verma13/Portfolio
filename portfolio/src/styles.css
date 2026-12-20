@@ -146,16 +146,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #1A1A
 .checked{font-size:14px;color:#5A5A70;flex-basis:100%}
 .night .checked{color:#B9B3E6}
 .ondevice{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:15px}
-.modelbtn{font:inherit;font-size:15px;font-weight:700;border:2px solid #1A1A2E;border-radius:999px;background:transparent;color:#1A1A2E;padding:5px 14px;cursor:pointer;transition:background .25s,color .25s}
-.modelbtn:hover{background:#1A1A2E;color:#fff}
-.night .modelbtn{border-color:#F6F4FF;color:#F6F4FF}
-.night .modelbtn:hover{background:#FFD84D;color:#1A1A2E;border-color:#FFD84D}
-.modelnote{font-size:15px;color:#5A5A70}
-.night .modelnote{color:#B9B3E6}
-.modelbar{flex:1 1 140px;max-width:220px;height:10px;border-radius:999px;background:rgba(26,26,46,.12);overflow:hidden}
-.night .modelbar{background:rgba(246,244,255,.2)}
-.modelbar>div{height:100%;width:0;border-radius:999px;background:#1A1A2E;transition:width .3s}
-.night .modelbar>div{background:#FFD84D}
 
 /* shell: header, layout, skip link */
 .wrap{max-width:1240px;margin:0 auto;padding:0 40px}

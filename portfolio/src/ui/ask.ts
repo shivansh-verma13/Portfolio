@@ -1,5 +1,5 @@
-import { ask, suggestedQuestions, enableOnDeviceModel, getModelStatus } from "../agent/orchestrator";
-import type { Stage, ModelStatus, Answer } from "../agent/types";
+import { ask, suggestedQuestions } from "../agent/orchestrator";
+import type { Stage, Answer } from "../agent/types";
 import { byId, reduce } from "./dom";
 import { startDemo } from "./demo";
 
@@ -86,20 +86,17 @@ export function initAsk(root: ParentNode = document, trace?: Trace): () => void 
     q.textContent = question;
     a.textContent = "";
     input.value = "";
-    let streamed = false;
     try {
       const answer = await ask(question, {
         onStage: (stage, status, info) => {
           if (status === "start") agents[STAGES.indexOf(stage)]?.classList.add("on");
           trace?.stage(stage, status, info);
         },
-        onToken: (partial) => { streamed = true; a.textContent = partial; },
       });
       a.dataset.writer = answer.writer;
       trace?.done(answer);
-      if (streamed) a.textContent = answer.text;
-      else await typeOut(answer.text);
-      showMeta(answer.sources, answer.checks.kept, answer.checks.dropped, answer.checks.dropped > 0 || answer.writer === "webllm" || answer.writer === "wasm");
+      await typeOut(answer.text);
+      showMeta(answer.sources, answer.checks.kept, answer.checks.dropped, answer.checks.dropped > 0);
     } catch {
       a.classList.remove("caret");
       a.textContent = "Something went wrong. Try again.";
@@ -124,33 +121,5 @@ export function initAsk(root: ParentNode = document, trace?: Trace): () => void 
     chipBox.append(chip);
   }
 
-  initModelRow(root);
   return () => stopDemo?.();
-}
-
-function initModelRow(root: ParentNode): void {
-  const row = byId("ondevice", root);
-  const button = byId<HTMLButtonElement>("enablemodel", root);
-  const note = byId("modelnote", root);
-  const bar = byId("modelbar", root);
-  const fill = byId("modelfill", root);
-  const status = byId("modelstatus", root);
-
-  function render(s: ModelStatus): void {
-    row.hidden = s.state === "unsupported";
-    button.hidden = note.hidden = s.state !== "off";
-    bar.hidden = s.state !== "loading";
-    fill.style.width = s.state === "loading" ? `${Math.round(s.progress * 100)}%` : "0";
-    status.textContent =
-      s.state === "loading" ? `${s.label} ${Math.round(s.progress * 100)}%` :
-      s.state === "ready" ? (s.backend === "wasm" ? "On-device model ready (running on your CPU)" : "On-device model ready") :
-      s.state === "error" ? `${s.message} Using the free built-in writer instead.` : "";
-  }
-
-  button.addEventListener("click", () => {
-    enableOnDeviceModel(render).catch((err: unknown) => {
-      render({ state: "error", message: err instanceof Error ? err.message : "The model could not load." });
-    });
-  });
-  render(getModelStatus());
 }

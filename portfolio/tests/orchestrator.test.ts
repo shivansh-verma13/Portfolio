@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ask, getModelStatus, suggestedQuestions } from "../src/agent/orchestrator";
+import { ask, suggestedQuestions } from "../src/agent/orchestrator";
 import type { Stage } from "../src/agent/types";
 
 describe("orchestrator", () => {
@@ -32,9 +32,8 @@ describe("orchestrator", () => {
     ]);
   });
 
-  it("uses the extractive writer without a model and reports no WebGPU in node", async () => {
+  it("always uses the built-in extractive writer", async () => {
     const a = await ask("Where did you study?");
     expect(a).toMatchObject({ route: "retrieval", writer: "extractive" });
-    expect(getModelStatus().state).toBe("unsupported");
   });
 });

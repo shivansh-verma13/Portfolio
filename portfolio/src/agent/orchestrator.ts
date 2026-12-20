@@ -1,10 +1,8 @@
-import type { Answer, AskHooks, ModelStatus, Passage, Stage } from "./types";
+import type { Answer, AskHooks, Passage, Stage } from "./types";
 import { route } from "./router";
 import { getPassage, retrieve } from "./retriever";
 import { splitSentences, writeExtractive } from "./writer-extractive";
-import { check, onTopic } from "./checker";
-import { hasWebGpu, loadModel, writeWithModel } from "./writer-webllm";
-import { hasWasm, loadWasmModel, writeWithWasm } from "./writer-wasm";
+import { check } from "./checker";
 
 export const suggestedQuestions: string[] = [
   "How fast is your assistant?",
@@ -16,44 +14,6 @@ export const suggestedQuestions: string[] = [
 const REFUSAL =
   "I only answer questions about Shivansh's work, projects and background. Try \"What did you build at EDMO?\" or \"Did you win a hackathon?\"";
 const NO_NOTES = "I don't have that in my notes. Email him and he will tell you directly.";
-
-let status: ModelStatus = hasWebGpu() || hasWasm() ? { state: "off" } : { state: "unsupported" };
-
-export function getModelStatus(): ModelStatus {
-  return status;
-}
-
-export async function enableOnDeviceModel(onStatus: (s: ModelStatus) => void): Promise<void> {
-  const set = (s: ModelStatus) => {
-    status = s;
-    onStatus(s);
-  };
-  if (status.state === "unsupported" || status.state === "loading" || status.state === "ready") {
-    onStatus(status);
-    return;
-  }
-  set({ state: "loading", progress: 0, label: "Starting" });
-  const onProgress = (progress: number, label: string) => set({ state: "loading", progress, label });
-  if (hasWebGpu()) {
-    try {
-      set({ state: "ready", modelId: await loadModel(onProgress), backend: "webgpu" });
-      return;
-    } catch (err) {
-      console.warn("[agent] WebGPU model failed, trying the CPU model:", err);
-      if (!hasWasm()) {
-        set({ state: "error", message: err instanceof Error ? err.message : "Could not load the model" });
-        return;
-      }
-      set({ state: "loading", progress: 0, label: "Starting the CPU model" });
-    }
-  }
-  try {
-    set({ state: "ready", modelId: await loadWasmModel(onProgress), backend: "wasm" });
-  } catch (err) {
-    console.warn("[agent] CPU model failed:", err);
-    set({ state: "error", message: err instanceof Error ? err.message : "Could not load the model" });
-  }
-}
 
 const toSources = (ps: Passage[]) => ps.map(({ id, title }) => ({ id, title }));
 
@@ -100,28 +60,9 @@ export async function ask(question: string, hooks: AskHooks = {}): Promise<Answe
   }
   const top = hits.map((h) => h.passage);
 
-  const used = { writer: "extractive" as Answer["writer"] };
-  const draft = await stage("writer", async () => {
-    if (status.state === "ready") {
-      try {
-        const wasm = status.backend === "wasm";
-        const text = await (wasm ? writeWithWasm : writeWithModel)(question, top, hooks.onToken);
-        used.writer = wasm ? "wasm" : "webllm";
-        return text;
-      } catch (err) {
-        console.warn("[agent] on-device writer failed, using extractive:", err);
-        status = { state: "error", message: err instanceof Error ? err.message : "The on-device model failed" };
-      }
-    }
-    return writeExtractive(question, top);
-  });
+  const draft = await stage("writer", () => writeExtractive(question, top));
 
-  let checked = await stage("checker", () => check(draft, top), (c) => `${c.kept} kept, ${c.dropped} dropped`);
-  if ((!checked.kept || !onTopic(question, checked.text)) && used.writer !== "extractive") {
-    used.writer = "extractive";
-    const fallback = check(writeExtractive(question, top), top);
-    checked = { ...fallback, dropped: checked.dropped };
-  }
+  const checked = await stage("checker", () => check(draft, top), (c) => `${c.kept} kept, ${c.dropped} dropped`);
   if (!checked.kept) return fixed(NO_NOTES + " " + contact.text, "no-answer", [contact]);
 
   const sentences = splitSentences(checked.text);
@@ -130,7 +71,7 @@ export async function ask(question: string, hooks: AskHooks = {}): Promise<Answe
     text: checked.text,
     sources: toSources(cited.length ? cited : top),
     route: "retrieval",
-    writer: used.writer,
+    writer: "extractive",
     checks: { kept: checked.kept, dropped: checked.dropped },
     timings,
   };

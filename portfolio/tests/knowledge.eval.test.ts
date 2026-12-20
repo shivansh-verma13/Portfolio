@@ -98,6 +98,9 @@ const CASES: Case[] = [
   { q: "What is your LinkedIn?", route: "rule", top: "contact" },
   { q: "What is your portfolio website?", route: "retrieval", top: "contact" },
   { q: "How does this assistant work?", route: "rule", top: "this-site" },
+  { q: "Who are you?", route: "rule" },
+  { q: "What are you?", route: "rule" },
+  { q: "Are you a bot?", route: "rule", top: "this-site" },
   { q: "Hi", route: "rule" },
   // refusals
   { q: "Who is the president of the USA?", route: "refusal" },
@@ -165,6 +168,21 @@ describe("answers carry the facts people ask for", () => {
     const a = await ask("Why should we hire him?");
     expect(a.text).toMatch(/full-stack engineer/);
     expect(a.text).not.toMatch(/@gmail\.com/);
+  });
+});
+
+describe("identity and the removed on-device model", () => {
+  it("answers 'who are you' briefly, without a tech dump or personal details", async () => {
+    for (const q of ["Who are you?", "who are you", "What are you?", "Introduce yourself"]) {
+      const a = await ask(q);
+      expect(a.route, q).toBe("rule");
+      expect(a.text, q).toMatch(/assistant on Shivansh Verma's portfolio/);
+      expect(a.text.length, q).toBeLessThan(260);
+      expect(a.text, q).not.toMatch(/CGPA|B\.Tech|EDMO reply|Qwen|WebGPU/i);
+    }
+  });
+  it("never asks visitors to download a model or mentions GPUs", () => {
+    expect(JSON.stringify(passages)).not.toMatch(/qwen|webgpu|\bgpu\b|download/i);
   });
 });
 

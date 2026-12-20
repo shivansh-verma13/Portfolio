@@ -19,9 +19,13 @@ const GREETING = /^(hi|hello|hey|hola|namaste|yo|sup|good (morning|afternoon|eve
 const WHY_HIRE = /\bwhy\b.*\b(hire|pick|choose|select)\b|\b(strengths?|selling points?|stand out|best candidate|what makes (you|him|he))\b/;
 const CONTACT =
   /\b(contact|get in touch|reach (you|him|out)|hire|your (email|github|linkedin)|his (email|github|linkedin)|email (you|him|address)|linkedin|github)\b|^email\b/;
+const IDENTITY = /\b(who are you|what are you|who is this|introduce yourself|what is your name|what's your name|whats your name)\b/;
 const THIS_SITE =
-  /\b(how (does|do) (this|the|it|you) (assistant|site|website|chat|bot|work|works)|this (assistant|site|website|bot)|are you (an? )?(ai|bot|human|real|chatgpt|robot)|who are you|what are you)\b/;
+  /\b(how (does|do) (this|the|it|you) (assistant|site|website|chat|bot|work|works)|this (assistant|site|website|bot)|are you (an? )?(ai|bot|human|real|chatgpt|robot))\b/;
 const LOCATION = /\b(where (do you|does he|are you|is he) (live|based|from)|your location|his location|which city|what city|where.*\bbased)\b/;
+
+export const IDENTITY_REPLY =
+  "I am the assistant on Shivansh Verma's portfolio. I answer questions about his work, projects and background from his résumé and project notes. Try \"What did you build at EDMO?\" or \"Did you win a hackathon?\"";
 
 export function normalise(q: string): string {
   return q.toLowerCase().trim().slice(0, 300);
@@ -36,6 +40,7 @@ export function route(question: string): Route {
   if (GREETING.test(plain)) {
     return { kind: "rule", passageIds: [], reply: "Hi. I answer questions about Shivansh's work, projects and background. Try one of the questions below." };
   }
+  if (IDENTITY.test(q)) return { kind: "rule", passageIds: [], reply: IDENTITY_REPLY };
   if (THIS_SITE.test(q)) return { kind: "rule", passageIds: ["this-site"] };
   if (WHY_HIRE.test(q)) return { kind: "rule", passageIds: ["why-hire"] };
   if (CONTACT.test(q)) return { kind: "rule", passageIds: ["contact"] };
