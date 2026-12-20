@@ -20,7 +20,7 @@ const WINDOW = `<div class="win" role="group" aria-label="Ask about my work"><di
 <span id="askcap" style="font-size:15px;color:#5A5A70">Sample exchanges. Ask your own question above.</span>
 </div>`;
 
-const TRACE_IDLE = "Ask a question and each stage lights up as it runs, with the time it took on your device.";
+const TRACE_IDLE = "Ask a question and each stage lights up as it runs, with the time it took.";
 
 function traceHtml(): string {
   return `<div class="trace k k-s"><h2>What happens to a question</h2><p class="note" id="tnote">${TRACE_IDLE}</p>${STAGES.map(([id, name, what]) => `<div class="tr" data-s="${id}"><strong>${name}</strong><span class="ms" data-ms></span><span class="what" data-what>${what}</span><span class="trbar" aria-hidden="true"><i></i></span></div>`).join("")}</div>`;
@@ -57,9 +57,9 @@ function makeTrace(main: HTMLElement): Trace {
 
 export function mount(main: HTMLElement): () => void {
   render(main, `<h1 class="ph">Playground</h1>
-<p class="lede">An assistant that runs in your browser. Watch the stages work, then check the sources.</p>
+<p class="lede">An assistant that answers in plain English from my notes. Watch the stages work, then check the sources.</p>
 <div class="pgrid"><div id="pgask">${WINDOW}</div>${traceHtml()}</div>
-<div class="three"><div class="k k-w"><strong>Runs on your device</strong><p>Nothing you type is sent to a server, and no paid API is used.</p></div><div class="k k-w"><strong>Answers cite sources</strong><p>Each answer lists the passages of my résumé and project notes it came from.</p></div><div class="k k-w"><strong>Only about my work</strong><p>It is not a general chatbot. Anything off topic gets a polite refusal.</p></div></div>
+<div class="three"><div class="k k-w"><strong>Free and private</strong><p>A free AI model writes the reply. I do not save your questions, and no paid API is used.</p></div><div class="k k-w"><strong>Answers cite sources</strong><p>Each answer lists the passages of my résumé and project notes it came from.</p></div><div class="k k-w"><strong>Only about my work</strong><p>It is not a general chatbot. Anything off topic gets a polite refusal.</p></div></div>
 <section class="lab" aria-labelledby="lab-h"><div class="wrap"><h2 id="lab-h">How my document chat checks an answer</h2><p>Pick a step. These are sample lines, not real documents.</p>
 <div style="margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px"><div data-hood="Search" style="border-top:3px solid #FFD84D;padding-top:18px"><div style="font-size:34px;font-weight:800;letter-spacing:-0.03em;line-height:1">Search</div><div style="font-size:18px;margin-top:10px;line-height:1.45;color:#D9D3FA">Search runs over the notes written from my résumés only.</div></div><div data-hood="Answer" style="border-top:3px solid #FFD84D;padding-top:18px"><div style="font-size:34px;font-weight:800;letter-spacing:-0.03em;line-height:1">Answer</div><div style="font-size:18px;margin-top:10px;line-height:1.45;color:#D9D3FA">The model returns claims, each with a quote from a source.</div></div><div data-hood="Check" style="border-top:3px solid #FFD84D;padding-top:18px"><div style="font-size:34px;font-weight:800;letter-spacing:-0.03em;line-height:1">Check</div><div style="font-size:18px;margin-top:10px;line-height:1.45;color:#D9D3FA">The server keeps a claim only if its quote and numbers appear in the document.</div></div></div><div id="hood" aria-live="polite"></div></div></section>`);
   const stopAsk = initAsk(main.querySelector("#pgask") as HTMLElement, makeTrace(main));

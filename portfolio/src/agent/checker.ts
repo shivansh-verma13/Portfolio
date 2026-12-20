@@ -8,7 +8,7 @@ export const MIN_OVERLAP = 0.7;
 export const MAX_SENTENCES = 3;
 
 /** Praise and filler that small models add. Only allowed when a passage uses the same word. */
-const FILLER = new Set(
+export const FILLER = new Set(
   (
     "showcase showcases showcased showcasing proficiency proficient seamless seamlessly commitment committed " +
     "dedication dedicated essential crucial vital highlight highlights highlighting demonstrate demonstrates " +
@@ -21,7 +21,7 @@ const FILLER = new Set(
     .flatMap(tokenize),
 );
 
-const numbers = (s: string): string[] =>
+export const numbers = (s: string): string[] =>
   (s.match(/\d[\d,]*(?:\.\d+)?/g) ?? []).map((n) => n.replace(/,/g, "").replace(/\.$/, ""));
 
 const COMPLETE = /[.!?]["')\]]*$/;

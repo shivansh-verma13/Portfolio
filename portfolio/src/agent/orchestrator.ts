@@ -3,6 +3,8 @@ import { route } from "./router";
 import { getPassage, retrieve } from "./retriever";
 import { splitSentences, writeExtractive } from "./writer-extractive";
 import { check } from "./checker";
+import { askRemote } from "./remote";
+import { followUps } from "./followups";
 
 export const suggestedQuestions: string[] = [
   "How fast is your assistant?",
@@ -17,7 +19,13 @@ const NO_NOTES = "I don't have that in my notes. Email him and he will tell you 
 
 const toSources = (ps: Passage[]) => ps.map(({ id, title }) => ({ id, title }));
 
+/** Answers a question, then adds next-question pills that relate to what was just said. */
 export async function ask(question: string, hooks: AskHooks = {}): Promise<Answer> {
+  const a = await answer(question, hooks);
+  return { ...a, followups: followUps(a.sources.map((s) => s.id), [...(hooks.asked ?? []), question]) };
+}
+
+async function answer(question: string, hooks: AskHooks): Promise<Answer> {
   const timings: Record<Stage, number> = { router: 0, retriever: 0, writer: 0, checker: 0 };
   const stage = async <T>(s: Stage, run: () => T | Promise<T>, info?: (r: T) => string): Promise<T> => {
     hooks.onStage?.(s, "start");
@@ -33,7 +41,7 @@ export async function ask(question: string, hooks: AskHooks = {}): Promise<Answe
       hooks.onStage?.(s, "done", "skipped");
     });
   const fixed = (text: string, kind: "rule" | "refusal" | "no-answer", sources: Passage[]): Answer => ({
-    text, sources: toSources(sources), route: kind, writer: "rule", checks: { kept: 0, dropped: 0 }, timings,
+    text, sources: toSources(sources), route: kind, writer: "rule", checks: { kept: 0, dropped: 0 }, timings, followups: [],
   });
 
   const r = await stage("router", () => route(question), (x) => x.kind);
@@ -60,7 +68,22 @@ export async function ask(question: string, hooks: AskHooks = {}): Promise<Answe
   }
   const top = hits.map((h) => h.passage);
 
-  const draft = await stage("writer", () => writeExtractive(question, top));
+  // Natural-language answer from the hosted AI first. If it is off, busy, slow or rejected, use the built-in writer.
+  const remote = await stage("writer", () => askRemote(question), (x) => (x ? "AI" : "built-in"));
+  if (remote) {
+    const kept = splitSentences(remote.text).length;
+    await stage("checker", () => kept, () => `${kept} kept, checked on the server`);
+    return {
+      text: remote.text,
+      sources: remote.sources.length ? remote.sources : toSources(top),
+      route: "retrieval",
+      writer: "ai",
+      checks: { kept, dropped: 0 },
+      timings,
+      followups: [],
+    };
+  }
+  const draft = writeExtractive(question, top);
 
   const checked = await stage("checker", () => check(draft, top), (c) => `${c.kept} kept, ${c.dropped} dropped`);
   if (!checked.kept) return fixed(NO_NOTES + " " + contact.text, "no-answer", [contact]);
@@ -74,5 +97,6 @@ export async function ask(question: string, hooks: AskHooks = {}): Promise<Answe
     writer: "extractive",
     checks: { kept: checked.kept, dropped: checked.dropped },
     timings,
+    followups: [],
   };
 }

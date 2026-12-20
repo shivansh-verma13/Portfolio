@@ -5,10 +5,12 @@ export type Answer = {
   text: string;                 // final answer, plain text
   sources: Source[];            // passages the answer is based on
   route: "rule" | "retrieval" | "refusal" | "no-answer";
-  writer: "rule" | "extractive";
+  writer: "rule" | "extractive" | "ai";
   checks: { kept: number; dropped: number };
   timings: Record<Stage, number>; // ms per stage, 0 if skipped
+  followups: string[];          // next questions worth clicking, related to this answer
 };
 export type AskHooks = {
+  asked?: string[];                                                    // questions already asked this visit, so pills do not repeat
   onStage?: (s: Stage, status: "start" | "done", info?: string) => void; // info e.g. "3 passages"
 };
