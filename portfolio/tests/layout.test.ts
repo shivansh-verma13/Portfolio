@@ -27,3 +27,17 @@ describe("suggested questions are written about him, not to him", () => {
     expect(curatedFor("What AI skills do you have?")?.q).toBe("What AI skills does he have?");
   });
 });
+
+describe("skills and favicon", () => {
+  it("shows agentic AI skills on the home page and the Work page", () => {
+    expect(readFileSync("index.html", "utf8")).toMatch(/sk-chip ai">Agents/);
+    const w = readFileSync("src/pages/work.ts", "utf8");
+    expect(w).toMatch(/AI_SKILLS[^\n]*MCP[^\n]*LangGraph/);
+    expect(w).toMatch(/FULL_SKILLS[^\n]*React/);
+  });
+  it("links its own favicon so the host's default icon never shows", () => {
+    const h = readFileSync("index.html", "utf8");
+    expect(h).toMatch(/rel="icon" type="image\/svg\+xml" href="\/favicon\.svg"/);
+    expect(readFileSync("public/favicon.svg", "utf8")).toContain("SV");
+  });
+});

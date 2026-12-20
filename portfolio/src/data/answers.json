@@ -204,7 +204,7 @@
   "ids": [
    "notes-app"
   ],
-  "text": "Notes is a full-stack app by Shivansh for writing and finding notes. You can use rich-text formatting, add text from PDFs by choosing pages, and search selected notes with Find in notes, then pin a quote or jump to its source. Drafts survive a refresh and edits that collide are caught by a revision check. Visitors can try a sample notebook before signing in, and it uses React and Vite with Express and MongoDB."
+  "text": "Notes is a full-stack app by Shivansh for writing and finding notes, with rich-text formatting, text added from PDFs by choosing pages, and Find in notes that pins a quote or jumps to its source. Drafts survive a refresh, edits that collide are caught by a revision check, and visitors can try a sample notebook. The review account includes an AI helper that answers questions or summarizes PDF text from excerpts the user approves first."
  },
  {
   "q": "Tell me about the AI Interviewer project",
