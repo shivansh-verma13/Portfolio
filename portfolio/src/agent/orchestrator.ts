@@ -4,6 +4,7 @@ import { getPassage, retrieve } from "./retriever";
 import { splitSentences, writeExtractive } from "./writer-extractive";
 import { check } from "./checker";
 import { askRemote } from "./remote";
+import { curatedFor } from "./curated";
 import { followUps } from "./followups";
 
 export const suggestedQuestions: string[] = [
@@ -67,6 +68,15 @@ async function answer(question: string, hooks: AskHooks): Promise<Answer> {
     return fixed(NO_NOTES + " " + contact.text, "no-answer", [contact]);
   }
   const top = hits.map((h) => h.passage);
+
+  // Suggested questions have a ready-made, already-checked answer: instant, and no limits to hit.
+  const ready = curatedFor(question);
+  if (ready) {
+    const ps = ready.ids.map((id) => getPassage(id)).filter((p): p is Passage => !!p);
+    await stage("writer", () => ready.text, () => "ready-made");
+    await stage("checker", () => ready.text, () => "checked ahead of time");
+    return { text: ready.text, sources: toSources(ps), route: "retrieval", writer: "curated", checks: { kept: splitSentences(ready.text).length, dropped: 0 }, timings, followups: [] };
+  }
 
   // Natural-language answer from the hosted AI first. If it is off, busy, slow or rejected, use the built-in writer.
   const remote = await stage("writer", () => askRemote(question), (x) => (x ? "AI" : "built-in"));

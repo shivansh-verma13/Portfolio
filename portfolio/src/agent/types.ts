@@ -5,7 +5,7 @@ export type Answer = {
   text: string;                 // final answer, plain text
   sources: Source[];            // passages the answer is based on
   route: "rule" | "retrieval" | "refusal" | "no-answer";
-  writer: "rule" | "extractive" | "ai";
+  writer: "rule" | "extractive" | "ai" | "curated";
   checks: { kept: number; dropped: number };
   timings: Record<Stage, number>; // ms per stage, 0 if skipped
   followups: string[];          // next questions worth clicking, related to this answer

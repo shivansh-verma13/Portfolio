@@ -33,7 +33,7 @@ describe("orchestrator", () => {
   });
 
   it("always uses the built-in extractive writer", async () => {
-    const a = await ask("Where did you study?");
+    const a = await ask("Do you know Tableau?");
     expect(a).toMatchObject({ route: "retrieval", writer: "extractive" });
   });
 });

@@ -151,7 +151,7 @@ describe("knowledge eval", () => {
       // End to end: the real pipeline (extractive writer + checker) lands on the same route.
       const a = await ask(c.q);
       expect(a.route).toBe(c.route === "retrieval" ? "retrieval" : c.route);
-      if (a.route === "retrieval") {
+      if (a.route === "retrieval" && a.writer === "extractive") {
         const known = new Set(used.flatMap((p) => splitSentences(p.text)));
         for (const s of splitSentences(a.text)) expect(known.has(s), `invented sentence: ${s}`).toBe(true);
       }

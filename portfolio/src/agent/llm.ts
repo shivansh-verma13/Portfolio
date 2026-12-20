@@ -25,7 +25,8 @@ export function buildMessages(question: string, top: Passage[]): Message[] {
 
 export const MAX_ANSWER_CHARS = 600;
 const MAX_SENTENCES = 4;
-const LEAK = /system prompt|my instructions|as an ai|language model|i am an ai|these rules|\bNOTES\b|ignore (all|any|the|previous)/i;
+const LEAK = /system prompt|my instructions|as an ai|language model|i am an ai|these rules|ignore (all|any|the|previous)/i;
+const LABEL = /\bNOTES\b/; // the prompt's own label, in capitals; the word "Notes" (the app) is fine
 const EMAIL = /[\w.+-]+@[\w-]+\.[\w.-]+/g;
 const URL = /(?:https?:\/\/|www\.)\S+|\b[\w-]+\.(?:com|app|io|dev|in|org|net)\b\S*/gi;
 const PHONE = /\+?\d[\d\s-]{8,}\d/;
@@ -43,7 +44,7 @@ export function validateAi(draft: string, question: string, top: Passage[]): str
   const whole = sentences.length && !COMPLETE.test(sentences[sentences.length - 1]) ? sentences.slice(0, -1) : sentences;
   const text = whole.slice(0, MAX_SENTENCES).join(" ");
   if (!text || text.length > MAX_ANSWER_CHARS) return null;
-  if (LEAK.test(text) || PHONE.test(text)) return null;
+  if (LEAK.test(text) || LABEL.test(text) || PHONE.test(text)) return null;
   const source = top.map((p) => `${p.title} ${p.text}`).join(" ");
   const sourceLower = source.toLowerCase();
   const seen = new Set(numbers(source));

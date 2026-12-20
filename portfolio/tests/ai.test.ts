@@ -1,13 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { buildMessages, validateAi } from "../src/agent/llm";
 import { getPassage, retrieve } from "../src/agent/retriever";
-import { handle } from "../netlify/functions/ask.mts";
+import { handle, providers, resetCooldowns } from "../netlify/functions/ask.mts";
 import { memoryStore, takeDaily } from "../src/agent/usage";
 import { askRemote } from "../src/agent/remote";
 import { ask } from "../src/agent/orchestrator";
 
 const speed = [getPassage("edmo-speed")!];
 const Q = "How fast is your assistant?";
+const Q2 = "Do you know AWS?"; // has no ready-made answer, so it reaches the model path
 
 describe("validateAi: what a model is allowed to say", () => {
   it("keeps a clean natural answer", () => {
@@ -54,6 +55,9 @@ describe("/api/ask function", () => {
   beforeEach(() => {
     process.env.GROQ_API_KEY = "test-key";
     delete process.env.LLM_API_KEY;
+    delete process.env.GEMINI_API_KEY;
+    delete process.env.LLM2_API_KEY;
+    resetCooldowns();
   });
   afterEach(() => vi.unstubAllGlobals());
 
@@ -138,22 +142,97 @@ describe("page side", () => {
   afterEach(() => vi.unstubAllGlobals());
   it("uses the built-in writer when the service is missing", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => new Response("nope", { status: 404 })));
-    expect(await askRemote(Q)).toBeNull();
-    const a = await ask(Q);
+    expect(await askRemote(Q2)).toBeNull();
+    const a = await ask(Q2);
     expect(a.writer).toBe("extractive");
-    expect(a.text).toMatch(/4-10 seconds/);
+    expect(a.text).toMatch(/AWS/);
   });
   it("uses the AI answer when the service gives one", async () => {
-    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ text: "He made replies much faster.", sources: [{ id: "edmo-speed", title: "EDMO reply time" }] }))));
-    const a = await ask(Q);
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ text: "He made replies much faster.", sources: [{ id: "skills-cloud", title: "Cloud and DevOps skills" }] }))));
+    const a = await ask(Q2);
     expect(a.writer).toBe("ai");
-    expect(a.sources[0].id).toBe("edmo-speed");
+    expect(a.sources[0].id).toBe("skills-cloud");
     expect(a.followups).toHaveLength(3);
   });
   it("ignores a fallback or broken reply", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ fallback: true }))));
-    expect(await askRemote(Q)).toBeNull();
+    expect(await askRemote(Q2)).toBeNull();
     vi.stubGlobal("fetch", vi.fn(async () => new Response("<html>")));
-    expect(await askRemote(Q)).toBeNull();
+    expect(await askRemote(Q2)).toBeNull();
+  });
+});
+
+const GOOD = "Shivansh cut the EDMO assistant's reply time from 30-45 seconds to 4-10 seconds.";
+const urlOf = (c: unknown) => String((c as [string])[0]);
+
+describe("cache, backup provider and cool-down", () => {
+  beforeEach(() => {
+    process.env.GROQ_API_KEY = "groq-key";
+    delete process.env.LLM_API_KEY;
+    delete process.env.GEMINI_API_KEY;
+    delete process.env.LLM2_API_KEY;
+    resetCooldowns();
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("answers a repeated question from the cache without calling any model", async () => {
+    const f = modelSays(GOOD);
+    vi.stubGlobal("fetch", f);
+    const mem = new Map<string, string>();
+    const cache = { get: async (k: string) => mem.get(k) ?? null, set: async (k: string, v: string) => void mem.set(k, v) };
+    const deps = { store: memoryStore(), cache };
+    const first = await (await handle(post({ question: Q }), deps)).json();
+    const second = await (await handle(post({ question: "  how FAST is your assistant ?? " }), deps)).json();
+    expect(first.text).toBe(second.text);
+    expect(second.cached).toBe(true);
+    expect(f).toHaveBeenCalledTimes(1);
+  });
+  it("does not count cache hits against the daily cap", async () => {
+    process.env.DAILY_CAP = "1";
+    vi.stubGlobal("fetch", modelSays(GOOD));
+    const mem = new Map<string, string>();
+    const cache = { get: async (k: string) => mem.get(k) ?? null, set: async (k: string, v: string) => void mem.set(k, v) };
+    const deps = { store: memoryStore(), cache };
+    for (let i = 0; i < 4; i++) expect((await (await handle(post({ question: Q }), deps)).json()).text).toBeDefined();
+    delete process.env.DAILY_CAP;
+  });
+  it("never caches a rejected answer", async () => {
+    vi.stubGlobal("fetch", modelSays("Shivansh cut it to 2 seconds."));
+    const mem = new Map<string, string>();
+    const cache = { get: async (k: string) => mem.get(k) ?? null, set: async (k: string, v: string) => void mem.set(k, v) };
+    await handle(post({ question: Q }), { store: memoryStore(), cache });
+    expect(mem.size).toBe(0);
+  });
+  it("tries the backup provider when the main one is out of quota, then skips the main one for a while", async () => {
+    process.env.GEMINI_API_KEY = "gem-key";
+    const f = vi.fn(async (...args: unknown[]) =>
+      urlOf(args).includes("groq")
+        ? new Response("slow down", { status: 429 })
+        : new Response(JSON.stringify({ choices: [{ message: { content: GOOD } }] })));
+    vi.stubGlobal("fetch", f);
+    const one = await (await handle(post({ question: Q }), { store: memoryStore(), cache: null })).json();
+    expect(one.text).toMatch(/4-10 seconds/);
+    const calls = f.mock.calls.map(urlOf);
+    expect(calls.filter((u) => u.includes("groq"))).toHaveLength(1);
+    expect(calls.filter((u) => u.includes("generativelanguage"))).toHaveLength(1);
+    await handle(post({ question: "Do you know Python?" }), { store: memoryStore(), cache: null });
+    expect(f.mock.calls.map(urlOf).filter((u) => u.includes("groq"))).toHaveLength(1); // still cooling, not called again
+  });
+  it("tries the next model when one is not available, and reports status codes (never keys) when all fail", async () => {
+    process.env.GEMINI_API_KEY = "gem-key";
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("no", { status: 404 })));
+    const res = await handle(post({ question: Q }), { store: memoryStore(), cache: null });
+    const body = await res.json();
+    expect(body.reason).toBe("model-unavailable");
+    expect(body.detail.join(" ")).toMatch(/primary:llama-3.1-8b-instant:404/);
+    expect(body.detail.join(" ")).toMatch(/primary:openai\/gpt-oss-20b:404/);
+    expect(body.detail.join(" ")).toMatch(/backup:gemini.*:404/);
+    expect(JSON.stringify(body)).not.toMatch(/groq-key|gem-key/);
+  });
+  it("builds providers from the environment", () => {
+    expect(providers({ GROQ_API_KEY: "a" } as NodeJS.ProcessEnv).map((p) => p.name)).toEqual(["primary"]);
+    expect(providers({ GROQ_API_KEY: "a", GEMINI_API_KEY: "b" } as NodeJS.ProcessEnv).map((p) => p.name)).toEqual(["primary", "backup"]);
+    expect(providers({} as NodeJS.ProcessEnv)).toEqual([]);
+    expect(providers({ LLM_API_KEY: "a", LLM_MODEL: "m1, m2" } as NodeJS.ProcessEnv)[0].models).toEqual(["m1", "m2"]);
   });
 });
