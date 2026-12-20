@@ -93,6 +93,7 @@ async function answer(question: string, hooks: AskHooks): Promise<Answer> {
       sources: remote.sources.length ? remote.sources : toSources(top),
       route: "retrieval",
       writer: "ai",
+      ai: { via: remote.via, ms: remote.ms, trace: remote.trace, cached: remote.cached },
       checks: { kept, dropped: 0 },
       timings,
       followups: [],

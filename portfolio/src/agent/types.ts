@@ -8,6 +8,7 @@ export type Answer = {
   writer: "rule" | "extractive" | "ai" | "curated";
   checks: { kept: number; dropped: number };
   timings: Record<Stage, number>; // ms per stage, 0 if skipped
+  ai?: { via?: string; ms?: number; trace?: string; cached?: boolean }; // which model wrote it, how long it took, the log id
   followups: string[];          // next questions worth clicking, related to this answer
 };
 export type AskHooks = {
