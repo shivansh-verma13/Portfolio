@@ -1,6 +1,6 @@
 import { route } from "../../src/agent/router";
 import { retrieve } from "../../src/agent/retriever";
-import { buildMessages, validateAi } from "../../src/agent/llm";
+import { buildMessages, checkAi } from "../../src/agent/llm";
 import { normalizeQuestion } from "../../src/agent/curated";
 import { takeDaily, type CounterStore } from "../../src/agent/usage";
 
@@ -100,88 +100,122 @@ async function callModel(p: Provider, model: string, messages: unknown): Promise
   return { status: 200, text: data.choices?.[0]?.message?.content ?? "" };
 }
 
-export type Deps = { store?: CounterStore | null; cache?: TextStore | null; now?: Date };
+export type Deps = { store?: CounterStore | null; cache?: TextStore | null; now?: Date; log?: (line: string) => void };
 
+/**
+ * One structured log line per request (search "evt" in Netlify's function logs), and the same trace id and
+ * timing in the response so a page can show it. Quota trouble is logged as its own "evt":"quota" line.
+ */
 export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
-  if (req.method !== "POST") return json({ error: "Use POST" }, 405);
+  const started = Date.now();
+  const id = crypto.randomUUID().slice(0, 8);
+  const log = deps.log ?? ((line: string) => console.log(line));
+  const events: Record<string, unknown>[] = [];
+  let question = "";
+
+  const finish = (body: Record<string, unknown>, status: number, outcome: string, extra: Record<string, unknown> = {}) => {
+    const ms = Date.now() - started;
+    log(JSON.stringify({ evt: "ask", id, outcome, status, ms, q: question.slice(0, 120), ...extra }));
+    for (const e of events) log(JSON.stringify({ id, ...e }));
+    return json({ ...body, trace: { id, ms } }, status);
+  };
+  const fallback = (reason: string, extra: Record<string, unknown> = {}) => finish({ ...FALLBACK, reason, ...extra }, 200, `fallback:${reason}`, extra);
+
+  if (req.method !== "POST") return finish({ error: "Use POST" }, 405, "bad-method");
   const origin = req.headers.get("origin");
   try {
-    if (!origin || !allowedHosts(req).has(new URL(origin).hostname)) return json({ error: "Not allowed" }, 403);
+    if (!origin || !allowedHosts(req).has(new URL(origin).hostname)) return finish({ error: "Not allowed" }, 403, "blocked-origin");
   } catch {
-    return json({ error: "Not allowed" }, 403);
+    return finish({ error: "Not allowed" }, 403, "blocked-origin");
   }
-  if (Number(req.headers.get("content-length") ?? 0) > MAX_BODY) return json({ error: "Too large" }, 413);
+  if (Number(req.headers.get("content-length") ?? 0) > MAX_BODY) return finish({ error: "Too large" }, 413, "too-large");
 
-  let question = "";
   try {
     const raw = await req.text();
-    if (raw.length > MAX_BODY) return json({ error: "Too large" }, 413);
+    if (raw.length > MAX_BODY) return finish({ error: "Too large" }, 413, "too-large");
     const body = JSON.parse(raw) as { question?: unknown };
     if (typeof body.question === "string") question = body.question.trim();
   } catch {
-    return json({ error: "Bad request" }, 400);
+    return finish({ error: "Bad request" }, 400, "bad-json");
   }
-  if (!question || question.length > MAX_QUESTION) return json({ error: "Bad question" }, 400);
+  if (!question || question.length > MAX_QUESTION) return finish({ error: "Bad question" }, 400, "bad-question");
 
   // Same gate as the page: refusals, private questions and rule answers never reach the model.
-  if (route(question).kind !== "retrieve") return json({ ...FALLBACK, reason: "rule" });
+  if (route(question).kind !== "retrieve") return fallback("rule");
   const hits = retrieve(question);
-  if (!hits.length) return json({ ...FALLBACK, reason: "no-match" });
+  if (!hits.length) return fallback("no-match");
   const top = hits.map((h) => h.passage);
-  const sources = top.map(({ id, title }) => ({ id, title }));
+  const sources = top.map(({ id: pid, title }) => ({ id: pid, title }));
 
   // A question already answered (with these same notes) costs nothing.
   const cache = deps.cache === undefined ? await blobs("ask-cache") : deps.cache;
   const fingerprint = await sha256(`${normalizeQuestion(question)}|${top.map((p) => p.id + p.text).join("|")}`);
   try {
     const hit = cache ? await cache.get(fingerprint) : null;
-    if (hit) return json({ text: hit, sources, cached: true });
+    if (hit) return finish({ text: hit, sources, cached: true }, 200, "cache-hit", { cached: true });
   } catch { /* cache down: carry on */ }
 
   // With two providers, split the questions between them (by the question's fingerprint) so both free quotas
   // are used and each one is exercised. If the first choice fails, the other is tried.
   const chain = providers();
   if (chain.length > 1 && parseInt(fingerprint.slice(0, 2), 16) % 2 === 1) chain.reverse();
-  if (!chain.length) return json({ ...FALLBACK, reason: "not-configured" });
+  if (!chain.length) return fallback("not-configured");
 
   const counter = deps.store === undefined ? await blobs("ask-usage").then(asCounter) : deps.store;
   const cap = Number(process.env.DAILY_CAP) || 300;
-  if (counter && !(await takeDaily(counter, cap, deps.now))) return json({ ...FALLBACK, reason: "busy" });
+  if (counter && !(await takeDaily(counter, cap, deps.now))) {
+    events.push({ evt: "quota", level: "warn", kind: "daily-cap", cap, note: "the site's own daily limit was reached; answers use the built-in writer until tomorrow" });
+    return fallback("busy");
+  }
 
   const messages = buildMessages(question, top);
   const detail: string[] = [];
+  let rejected: { reason: string; via: string; draft: string } | null = null;
   for (const p of chain) {
     if ((coolUntil.get(p.name) ?? 0) > Date.now()) {
       detail.push(`${p.name}:cooling`);
       continue;
     }
     for (const model of p.models) {
+      const t = Date.now();
       let r: Call;
       try {
         r = await callModel(p, model, messages);
       } catch (err) {
-        detail.push(`${p.name}:${model}:${err instanceof Error ? err.name : "error"}`);
+        const why = err instanceof Error ? err.name : "error";
+        detail.push(`${p.name}:${model}:${why}`);
+        events.push({ evt: "provider", provider: p.name, model, result: why, ms: Date.now() - t });
         break; // timeout or network: try the next provider
       }
+      events.push({ evt: "provider", provider: p.name, model, result: r.status, ms: Date.now() - t });
       if (r.status === 200) {
-        const text = validateAi(r.text ?? "", question, top);
-        if (!text) return json({ ...FALLBACK, reason: "rejected" });
+        const verdict = checkAi(r.text ?? "", question, top);
+        const via = `${p.name}:${model}`;
+        if (!verdict.ok) {
+          // Keep the draft in the log (it is built from the public notes) so a too-strict check can be tuned.
+          rejected = { reason: verdict.reason, via, draft: (r.text ?? "").slice(0, 400) };
+          detail.push(`${via}:rejected-${verdict.reason}`);
+          events.push({ evt: "rejected", via, reason: verdict.reason, draft: rejected.draft });
+          continue; // try the next model: a different one may write it better
+        }
         try {
-          await cache?.set(fingerprint, text);
+          await cache?.set(fingerprint, verdict.text);
         } catch { /* cache down: still answer */ }
-        return json({ text, sources, via: `${p.name}:${model}` });
+        return finish({ text: verdict.text, sources, via }, 200, "model", { via });
       }
       detail.push(`${p.name}:${model}:${r.status}`);
       if (r.status === 429) {
         coolUntil.set(p.name, Date.now() + COOLDOWN_MS);
+        events.push({ evt: "quota", level: "warn", kind: "provider-limit", provider: p.name, model, note: "the provider says it is out of free quota; skipped for a minute" });
         break; // out of quota: next provider
       }
       if (r.status === 400 || r.status === 404) continue; // this model is not available: try the next model
+      if (r.status === 401 || r.status === 403) events.push({ evt: "quota", level: "error", kind: "key-rejected", provider: p.name, note: "the provider rejected the API key; check it in Netlify" });
       break; // bad key, server error: next provider
     }
   }
-  console.error("all model providers failed", detail.join(", "));
-  return json({ ...FALLBACK, reason: "model-unavailable", detail });
+  if (rejected) return fallback("rejected", { why: rejected.reason, via: rejected.via });
+  return fallback("model-unavailable", { detail });
 }
 
 const asCounter = (s: Awaited<ReturnType<typeof blobs>>): CounterStore | null =>

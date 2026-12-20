@@ -257,4 +257,47 @@ describe("cache, backup provider and cool-down", () => {
     expect(sent.reasoning_effort).toBe("low");
     expect(sent.max_tokens).toBeGreaterThanOrEqual(700);
   });
+  it("writes one structured trace line per request, with the same id in the response", async () => {
+    vi.stubGlobal("fetch", modelSays(GOOD));
+    const lines: string[] = [];
+    const body = await (await handle(post({ question: Q }), { store: memoryStore(), cache: null, log: (l) => lines.push(l) })).json();
+    const parsed = lines.map((l) => JSON.parse(l));
+    const ask = parsed.find((l) => l.evt === "ask");
+    expect(ask.id).toBe(body.trace.id);
+    expect(ask.outcome).toBe("model");
+    expect(ask.via).toMatch(/^primary:/);
+    expect(typeof ask.ms).toBe("number");
+    expect(parsed.some((l) => l.evt === "provider" && l.result === 200)).toBe(true);
+    expect(lines.join("\n")).not.toMatch(/groq-key|test-key/);
+  });
+  it("logs a quota warning when a provider is out of quota, and when the daily cap is hit", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("slow down", { status: 429 })));
+    const lines: string[] = [];
+    await handle(post({ question: Q }), { store: memoryStore(), cache: null, log: (l) => lines.push(l) });
+    expect(lines.map((l) => JSON.parse(l)).some((l) => l.evt === "quota" && l.kind === "provider-limit")).toBe(true);
+    process.env.DAILY_CAP = "1";
+    const lines2: string[] = [];
+    const store = memoryStore();
+    vi.stubGlobal("fetch", modelSays(GOOD));
+    await handle(post({ question: Q }), { store, cache: null, log: () => {} });
+    await handle(post({ question: "Do you know Python deeply?" }), { store, cache: null, log: (l) => lines2.push(l) });
+    delete process.env.DAILY_CAP;
+    expect(lines2.map((l) => JSON.parse(l)).some((l) => l.evt === "quota" && l.kind === "daily-cap")).toBe(true);
+  });
+  it("logs a rejected draft with the reason, tries the next model, and reports why when all are rejected", async () => {
+    vi.stubGlobal("fetch", modelSays("Shivansh cut it to 2 seconds."));
+    const lines: string[] = [];
+    const body = await (await handle(post({ question: Q }), { store: memoryStore(), cache: null, log: (l) => lines.push(l) })).json();
+    expect(body.reason).toBe("rejected");
+    expect(body.why).toBe("number");
+    const rej = lines.map((l) => JSON.parse(l)).filter((l) => l.evt === "rejected");
+    expect(rej.length).toBeGreaterThanOrEqual(2); // both Groq models were tried
+    expect(rej[0].draft).toMatch(/2 seconds/);
+  });
+  it("flags a rejected API key in the log", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("bad key", { status: 401 })));
+    const lines: string[] = [];
+    await handle(post({ question: Q }), { store: memoryStore(), cache: null, log: (l) => lines.push(l) });
+    expect(lines.map((l) => JSON.parse(l)).some((l) => l.evt === "quota" && l.kind === "key-rejected")).toBe(true);
+  });
 });

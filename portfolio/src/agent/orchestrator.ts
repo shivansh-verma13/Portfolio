@@ -3,7 +3,7 @@ import { route } from "./router";
 import { getPassage, retrieve } from "./retriever";
 import { splitSentences, writeExtractive } from "./writer-extractive";
 import { check } from "./checker";
-import { askRemote } from "./remote";
+import { askRemoteDetailed } from "./remote";
 import { curatedFor } from "./curated";
 import { followUps } from "./followups";
 
@@ -79,7 +79,12 @@ async function answer(question: string, hooks: AskHooks): Promise<Answer> {
   }
 
   // Natural-language answer from the hosted AI first. If it is off, busy, slow or rejected, use the built-in writer.
-  const remote = await stage("writer", () => askRemote(question), (x) => (x ? "AI" : "built-in"));
+  const result = await stage("writer", () => askRemoteDetailed(question), (x) => {
+    if (!x.answer) return `built-in writer (AI said: ${x.reason}${x.trace ? `, trace ${x.trace}` : ""})`;
+    const a = x.answer;
+    return ["AI", a.cached ? "from cache" : a.via, a.ms !== undefined ? `${(a.ms / 1000).toFixed(1)}s` : "", a.trace ? `trace ${a.trace}` : ""].filter(Boolean).join(" · ");
+  });
+  const remote = result.answer;
   if (remote) {
     const kept = splitSentences(remote.text).length;
     await stage("checker", () => kept, () => `${kept} kept, checked on the server`);
