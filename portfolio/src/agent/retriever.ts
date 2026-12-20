@@ -51,3 +51,13 @@ export function retrieve(question: string): { passage: Passage; score: number }[
   const top = scored.slice(0, 3).filter((s) => s.score > 0);
   return top.length && top[0].score >= MIN_SCORE ? top : [];
 }
+
+/**
+ * True when the best match is clearly the right one. Anything less sure is a good moment to ask the model what
+ * the question means. Tuned on tests/fixtures/vague.json.
+ */
+export function isConfident(hits: { score: number }[]): boolean {
+  if (!hits.length) return false;
+  const margin = hits[0].score - (hits[1]?.score ?? 0);
+  return hits[0].score >= 12 || (hits[0].score >= 7 && margin >= 3.5);
+}

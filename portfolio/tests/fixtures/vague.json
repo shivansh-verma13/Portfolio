@@ -1,0 +1,305 @@
+[
+ {
+  "q": "What makes him different from other developers?",
+  "expect": [
+   "why-hire",
+   "about",
+   "edmo-impact"
+  ]
+ },
+ {
+  "q": "Is he any good with agents?",
+  "expect": [
+   "skills-agents",
+   "edmo-agents"
+  ]
+ },
+ {
+  "q": "What has he shipped that real users touch?",
+  "expect": [
+   "edmo-bots",
+   "edmo-customers",
+   "about"
+  ]
+ },
+ {
+  "q": "How does he keep the bots from saying wrong things?",
+  "expect": [
+   "edmo-evals",
+   "skills-llm-extra"
+  ]
+ },
+ {
+  "q": "Can he make an app fast?",
+  "expect": [
+   "edmo-frontend-perf",
+   "edmo-speed",
+   "edmo-api"
+  ]
+ },
+ {
+  "q": "What is he like to work with?",
+  "expect": [
+   "edmo-leadership",
+   "edmo-clients",
+   "why-hire"
+  ]
+ },
+ {
+  "q": "Has he ever mentored anyone?",
+  "expect": [
+   "edmo-leadership"
+  ]
+ },
+ {
+  "q": "Does he have any customer facing experience?",
+  "expect": [
+   "edmo-clients"
+  ]
+ },
+ {
+  "q": "What was the hardest thing he built?",
+  "expect": [
+   "edmo-agents",
+   "edmo-analyzer",
+   "doc-chat"
+  ]
+ },
+ {
+  "q": "How long has he been coding professionally?",
+  "expect": [
+   "experience-years",
+   "employment-timeline"
+  ]
+ },
+ {
+  "q": "Which companies has he been at?",
+  "expect": [
+   "employment-timeline",
+   "edmo-role",
+   "secureblink"
+  ]
+ },
+ {
+  "q": "Is he a student or working?",
+  "expect": [
+   "education",
+   "edmo-role"
+  ]
+ },
+ {
+  "q": "What did he study at university?",
+  "expect": [
+   "education"
+  ]
+ },
+ {
+  "q": "Does he know how to deploy things?",
+  "expect": [
+   "skills-cloud",
+   "skills-stack-extra"
+  ]
+ },
+ {
+  "q": "Can he handle databases?",
+  "expect": [
+   "skills-data",
+   "skills-backend"
+  ]
+ },
+ {
+  "q": "Is he comfortable with the cloud?",
+  "expect": [
+   "skills-cloud"
+  ]
+ },
+ {
+  "q": "Does he write clean, tested code?",
+  "expect": [
+   "skills-testing",
+   "workflow",
+   "skills-stack-extra"
+  ]
+ },
+ {
+  "q": "How does he use AI in his own coding?",
+  "expect": [
+   "skills-ai-coding-tools",
+   "workflow"
+  ]
+ },
+ {
+  "q": "What is the most impressive number on his resume?",
+  "expect": [
+   "edmo-speed",
+   "edmo-crm",
+   "why-hire"
+  ]
+ },
+ {
+  "q": "Any awards?",
+  "expect": [
+   "hackathon",
+   "hackathon-gih"
+  ]
+ },
+ {
+  "q": "Has he won anything?",
+  "expect": [
+   "hackathon",
+   "hackathon-gih"
+  ]
+ },
+ {
+  "q": "Tell me about his side projects",
+  "expect": [
+   "projects-overview",
+   "projects-extra",
+   "interview-lab"
+  ]
+ },
+ {
+  "q": "Which of his projects use AI?",
+  "expect": [
+   "projects-overview",
+   "ai-companion",
+   "ai-interviewer",
+   "doc-chat"
+  ]
+ },
+ {
+  "q": "What can I try live?",
+  "expect": [
+   "notes-app",
+   "video-meet",
+   "dashboard-builder",
+   "projects-overview"
+  ]
+ },
+ {
+  "q": "Does he do front end or back end?",
+  "expect": [
+   "skills-frontend",
+   "skills-backend",
+   "stack-overview"
+  ]
+ },
+ {
+  "q": "What languages does he code in?",
+  "expect": [
+   "skills-languages",
+   "stack-overview"
+  ]
+ },
+ {
+  "q": "Does he know any frameworks for building chatbots?",
+  "expect": [
+   "skills-ai",
+   "skills-python",
+   "skills-agents"
+  ]
+ },
+ {
+  "q": "How does he make sure answers are accurate?",
+  "expect": [
+   "edmo-evals",
+   "edmo-rag",
+   "edmo-impact"
+  ]
+ },
+ {
+  "q": "Has he built something that talks?",
+  "expect": [
+   "ai-interviewer",
+   "edmo-bots",
+   "skills-agents"
+  ]
+ },
+ {
+  "q": "What was his role in the hackathon?",
+  "expect": [
+   "hackathon",
+   "hackathon-gih"
+  ]
+ },
+ {
+  "q": "Is he open to relocating?",
+  "expect": [
+   "location",
+   "availability",
+   "contact"
+  ]
+ },
+ {
+  "q": "When could he start?",
+  "expect": [
+   "availability"
+  ]
+ },
+ {
+  "q": "What does his day to day look like?",
+  "expect": [
+   "edmo-role",
+   "edmo-clients",
+   "edmo-leadership"
+  ]
+ },
+ {
+  "q": "What is his experience with payments?",
+  "expect": [
+   "stripe",
+   "ai-companion"
+  ]
+ },
+ {
+  "q": "Has he worked with startups?",
+  "expect": [
+   "startups",
+   "pgvala",
+   "hattyhood",
+   "secureblink"
+  ]
+ },
+ {
+  "q": "Does he speak English?",
+  "expect": [
+   "languages"
+  ]
+ },
+ {
+  "q": "How does his portfolio chatbot work?",
+  "expect": [
+   "this-site"
+  ]
+ },
+ {
+  "q": "What does he know about vector search?",
+  "expect": [
+   "skills-vector",
+   "skills-llm-extra"
+  ]
+ },
+ {
+  "q": "Does he know how to test APIs?",
+  "expect": [
+   "skills-testing",
+   "workflow"
+  ]
+ },
+ {
+  "q": "What did he build for universities?",
+  "expect": [
+   "edmo-bots",
+   "edmo-customers",
+   "edmo-role"
+  ]
+ },
+ {
+  "q": "How big is the user base he has built for?",
+  "expect": [
+   "edmo-features",
+   "secureblink",
+   "edmo-customers"
+  ]
+ }
+]

@@ -32,6 +32,7 @@ Site configuration → Environment variables and add:
 | `LLM_BASE_URL` | Optional. Defaults to `https://api.groq.com/openai/v1`. |
 | `GEMINI_API_KEY` (or `LLM2_API_KEY`) | Optional backup provider, used when the main one is out of quota. Also `LLM2_BASE_URL`, `LLM2_MODEL`. |
 | `DAILY_CAP` | Optional. Most model calls per day. Defaults to 300. |
+| `INTENT_OFF` | Optional. Set to `1` to switch off the intent step (see below) without a deploy. |
 
 Then redeploy. Never commit a key.
 
@@ -45,6 +46,11 @@ Then redeploy. Never commit a key.
 
 - 8 requests per minute per visitor IP (Netlify rate limit on the function).
 - A daily cap on model calls (`DAILY_CAP`), counted in Netlify Blobs.
+- A per-visitor rate limit of 12 questions a minute.
+
+### Intent step
+
+The rules and the keyword search run first and cost nothing. When the best match is weak (or the visitor is asking a follow-up such as "and why?"), one small model call reads the question and the list of note titles, and returns the intent, up to three note ids and a standalone version of the question. The rules' refusals always run before it, so it can add a refusal but never remove one. Any failure (timeout, bad JSON, unknown ids) falls back to the plain search. The last question and answer are sent from the page so follow-ups make sense. Each call is logged as an `intent` event in the request trace.
 - The model is only called for questions that pass the router and match my notes. Refusals, private
   questions and off-topic questions never reach it.
 - Questions are limited to 300 characters, answers to 220 tokens, and only the matched passages are sent.

@@ -1,5 +1,6 @@
 import { route } from "../../src/agent/router";
-import { retrieve, getPassage } from "../../src/agent/retriever";
+import { retrieve, getPassage, isConfident } from "../../src/agent/retriever";
+import { buildIntentMessages, parseIntent, cleanHistory, REFUSING, type IntentResult } from "../../src/agent/intent";
 import { buildMessages, checkAi, CHECK_VERSION } from "../../src/agent/llm";
 import { normalizeQuestion } from "../../src/agent/curated";
 import { takeDaily, type CounterStore } from "../../src/agent/usage";
@@ -16,7 +17,7 @@ import { takeDaily, type CounterStore } from "../../src/agent/usage";
  */
 export const config = {
   path: "/api/ask",
-  rateLimit: { windowLimit: 8, windowSize: 60, aggregateBy: ["ip"] },
+  rateLimit: { windowLimit: 12, windowSize: 60, aggregateBy: ["ip"] },
 };
 
 const MAX_QUESTION = 300;
@@ -83,7 +84,8 @@ const coolUntil = new Map<string, number>();
 export const resetCooldowns = () => coolUntil.clear();
 
 type Call = { status: number; text?: string };
-async function callModel(p: Provider, model: string, messages: unknown): Promise<Call> {
+type CallOpts = { maxTokens?: number; timeoutMs?: number; temperature?: number };
+async function callModel(p: Provider, model: string, messages: unknown, opts: CallOpts = {}): Promise<Call> {
   // Reasoning models spend tokens "thinking" first. Ask for as little as possible so the answer is quick,
   // and leave room in max_tokens for it.
   const gptOss = model.startsWith("openai/gpt-oss");
@@ -92,12 +94,42 @@ async function callModel(p: Provider, model: string, messages: unknown): Promise
   const res = await fetch(`${p.base.replace(/\/$/, "")}/chat/completions`, {
     method: "POST",
     headers: { "content-type": "application/json", authorization: `Bearer ${p.key}` },
-    body: JSON.stringify({ model, messages, temperature: 0.2, max_tokens: gptOss || gemini ? 700 : 220, ...extra }),
-    signal: AbortSignal.timeout(TIMEOUT_MS),
+    body: JSON.stringify({ model, messages, temperature: opts.temperature ?? 0.2, max_tokens: opts.maxTokens ?? (gptOss || gemini ? 700 : 220), ...extra }),
+    signal: AbortSignal.timeout(opts.timeoutMs ?? TIMEOUT_MS),
   });
   if (!res.ok) return { status: res.status };
   const data = (await res.json()) as { choices?: { message?: { content?: string } }[] };
   return { status: 200, text: data.choices?.[0]?.message?.content ?? "" };
+}
+
+const INTENT_TIMEOUT_MS = 3500;
+
+/** One quick model call that says what the question means. Null on any problem: the caller carries on without it. */
+async function askIntent(chain: Provider[], question: string, history: ReturnType<typeof cleanHistory>, events: Record<string, unknown>[]): Promise<IntentResult | null> {
+  const messages = buildIntentMessages(question, history);
+  for (const p of chain) {
+    if ((coolUntil.get(p.name) ?? 0) > Date.now()) continue;
+    const model = p.models[0];
+    const t = Date.now();
+    try {
+      const r = await callModel(p, model, messages, { maxTokens: 400, timeoutMs: INTENT_TIMEOUT_MS, temperature: 0 });
+      if (r.status === 429) {
+        coolUntil.set(p.name, Date.now() + COOLDOWN_MS);
+        events.push({ evt: "quota", level: "warn", kind: "provider-limit", provider: p.name, model, note: "out of free quota during the intent step; skipped for a minute" });
+        continue;
+      }
+      if (r.status !== 200) {
+        events.push({ evt: "intent", provider: p.name, model, result: r.status, ms: Date.now() - t });
+        continue;
+      }
+      const parsed = parseIntent(r.text ?? "", question);
+      events.push({ evt: "intent", provider: p.name, model, result: 200, ms: Date.now() - t, intent: parsed?.intent ?? "unparsed", ids: parsed?.ids ?? [], standalone: parsed && parsed.standalone !== question ? parsed.standalone : undefined });
+      if (parsed) return parsed;
+    } catch (err) {
+      events.push({ evt: "intent", provider: p.name, model, result: err instanceof Error ? err.name : "error", ms: Date.now() - t });
+    }
+  }
+  return null;
 }
 
 export type Deps = { store?: CounterStore | null; cache?: TextStore | null; now?: Date; log?: (line: string) => void };
@@ -112,6 +144,7 @@ export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
   const log = deps.log ?? ((line: string) => console.log(line));
   const events: Record<string, unknown>[] = [];
   let question = "";
+  let history: ReturnType<typeof cleanHistory> = [];
 
   const finish = (body: Record<string, unknown>, status: number, outcome: string, extra: Record<string, unknown> = {}) => {
     const ms = Date.now() - started;
@@ -135,8 +168,9 @@ export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
   try {
     const raw = await req.text();
     if (raw.length > MAX_BODY) return finish({ error: "Too large" }, 413, "too-large");
-    const body = JSON.parse(raw) as { question?: unknown };
+    const body = JSON.parse(raw) as { question?: unknown; history?: unknown };
     if (typeof body.question === "string") question = body.question.trim();
+    history = cleanHistory(body.history);
   } catch {
     return finish({ error: "Bad request" }, 400, "bad-json");
   }
@@ -144,7 +178,45 @@ export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
 
   // Same gate as the page: refusals, private questions and rule answers never reach the model.
   if (route(question).kind !== "retrieve") return fallback("rule");
-  const hits = retrieve(question);
+  let hits = retrieve(question);
+  let ask = question; // the question as the answer step will see it (rewritten if it was a follow-up)
+
+  // When the match is weak (or this is a follow-up), ask the model what the question means before searching again.
+  // A single stray word is not worth a model call; a real vague question has at least two words.
+  const words = question.split(/\s+/).filter((w) => /[a-z]{2,}/i.test(w)).length;
+  const needIntent = process.env.INTENT_OFF !== "1" && (history.length > 0 || (words >= 2 && !isConfident(hits)));
+  const early = providers();
+  const counter = deps.store === undefined ? await blobs("ask-usage").then(asCounter) : deps.store;
+  const cap = Number(process.env.DAILY_CAP) || 300;
+  let intent: IntentResult | null = null;
+  if (needIntent && early.length) {
+    const cache0 = deps.cache === undefined ? await blobs("ask-cache") : deps.cache;
+    const ikey = await sha256(`i${CHECK_VERSION}|${normalizeQuestion(question)}|${history.map((h) => normalizeQuestion(h.q)).join("|")}`);
+    try {
+      const saved = cache0 ? await cache0.get(ikey) : null;
+      if (saved) intent = JSON.parse(saved) as IntentResult;
+    } catch { /* cache down or bad entry: ask again */ }
+    if (!intent) {
+      if (counter && !(await takeDaily(counter, cap, deps.now))) {
+        events.push({ evt: "quota", level: "warn", kind: "daily-cap", cap, note: "the site's own daily limit was reached" });
+        return fallback("busy");
+      }
+      intent = await askIntent(early, question, history, events);
+      try {
+        if (intent) await cache0?.set(ikey, JSON.stringify(intent));
+      } catch { /* cache down: carry on */ }
+    }
+    if (intent) {
+      if (REFUSING.includes(intent.intent)) return fallback("intent", { intent: intent.intent });
+      if (intent.intent === "contact") return fallback("intent", { intent: "contact" });
+      ask = intent.standalone;
+      if (ask !== question) hits = retrieve(ask);
+      // The model's own picks come first, then whatever the search found.
+      const picked = intent.ids.map((id) => getPassage(id)).filter((p): p is NonNullable<typeof p> => !!p);
+      const rest = hits.map((h) => h.passage).filter((p) => !picked.some((x) => x.id === p.id));
+      hits = [...picked, ...rest].slice(0, 3).map((passage, i) => ({ passage, score: 100 - i }));
+    }
+  }
   if (!hits.length) return fallback("no-match");
   const found = hits.map((h) => h.passage);
   // The model always also gets the short intro, so a vague question ("what is he like?") still has something to go on.
@@ -154,24 +226,22 @@ export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
 
   // A question already answered (with these same notes) costs nothing.
   const cache = deps.cache === undefined ? await blobs("ask-cache") : deps.cache;
-  const fingerprint = await sha256(`v${CHECK_VERSION}|${normalizeQuestion(question)}|${top.map((p) => p.id + p.text).join("|")}`);
+  const fingerprint = await sha256(`v${CHECK_VERSION}|${normalizeQuestion(ask)}|${top.map((p) => p.id + p.text).join("|")}`);
   try {
     const hit = cache ? await cache.get(fingerprint) : null;
     if (hit) return finish({ text: hit, sources, cached: true }, 200, "cache-hit", { cached: true });
   } catch { /* cache down: carry on */ }
 
   // Fastest first (Groq), the other one when it is out of quota or failing.
-  const chain = providers();
+  const chain = early;
   if (!chain.length) return fallback("not-configured");
 
-  const counter = deps.store === undefined ? await blobs("ask-usage").then(asCounter) : deps.store;
-  const cap = Number(process.env.DAILY_CAP) || 300;
   if (counter && !(await takeDaily(counter, cap, deps.now))) {
     events.push({ evt: "quota", level: "warn", kind: "daily-cap", cap, note: "the site's own daily limit was reached; answers use the built-in writer until tomorrow" });
     return fallback("busy");
   }
 
-  const messages = buildMessages(question, top);
+  const messages = buildMessages(ask, top);
   const detail: string[] = [];
   let rejected: { reason: string; via: string; draft: string } | null = null;
   for (const p of chain) {
@@ -192,7 +262,7 @@ export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
       }
       events.push({ evt: "provider", provider: p.name, model, result: r.status, ms: Date.now() - t });
       if (r.status === 200) {
-        const verdict = checkAi(r.text ?? "", question, top);
+        const verdict = checkAi(r.text ?? "", ask, top);
         const via = `${p.name}:${model}`;
         if (!verdict.ok) {
           // Keep the draft in the log (it is built from the public notes) so a too-strict check can be tuned.

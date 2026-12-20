@@ -30,6 +30,7 @@ export function initAsk(root: ParentNode = document, trace?: Trace): () => void 
   let stopDemo: (() => void) | null = startDemo({ q, a, agents });
   let busy = false;
   const asked: string[] = [];
+  let last: { q: string; a: string } | null = null;
 
   function goLive(): void {
     if (!stopDemo) return;
@@ -127,6 +128,7 @@ export function initAsk(root: ParentNode = document, trace?: Trace): () => void 
     try {
       const answer = await ask(question, {
         asked,
+        history: last ? [last] : [],
         onStage: (stage, status, info) => {
           if (status === "start") agents[STAGES.indexOf(stage)]?.classList.add("on");
           trace?.stage(stage, status, info);
@@ -138,6 +140,7 @@ export function initAsk(root: ParentNode = document, trace?: Trace): () => void 
       trace?.done(answer);
       await typeOut(answer.text);
       asked.push(question);
+      last = { q: question, a: answer.text };
       renderChips(answer.followups);
       showMeta(answer.sources, answer.checks.kept, answer.checks.dropped, answer.checks.dropped > 0, answer.writer === "ai", answer.ai);
     } catch {
