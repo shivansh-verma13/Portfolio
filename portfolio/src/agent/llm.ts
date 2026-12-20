@@ -30,6 +30,11 @@ const LABEL = /\bNOTES\b/; // the prompt's own label, in capitals; the word "Not
 const EMAIL = /[\w.+-]+@[\w-]+\.[\w.-]+/g;
 const URL = /(?:https?:\/\/|www\.)\S+|\b[\w-]+\.(?:com|app|io|dev|in|org|net)\b\S*/gi;
 const PHONE = /\+?\d[\d\s-]{8,}\d/;
+const MIN_GROUNDED = 0.7;
+/** Everyday words an honest answer needs even when the notes do not use them. */
+const PLAIN = new Set(
+  "yes no know known knows experience experienced work worked works working use used uses using have has had about also notes note email directly ask information specific specifically mention mentioned list listed include includes including part skill skills tool tools project projects familiar".split(" ")
+);
 const COMPLETE = /[.!?]["')\]]*$/;
 
 export type Verdict = { ok: true; text: string } | { ok: false; reason: string };
@@ -59,7 +64,13 @@ export function checkAi(draft: string, question: string, top: Passage[]): Verdic
     if (!sourceLower.includes(found.toLowerCase().replace(/[.,;:]+$/, ""))) return no("link");
   }
   const vocab = new Set(tokenize(source));
-  if (tokenize(text).some((t) => FILLER.has(t) && !vocab.has(t))) return no("filler");
+  const asked = new Set(tokenize(question));
+  // One stray praise word is tolerated (the visitor may have used it: "is he strong in Python?"); a pile is not.
+  if (tokenize(text).filter((t) => FILLER.has(t) && !vocab.has(t) && !asked.has(t)).length >= 2) return no("filler");
+  // Most of what is said must come from the notes or the question, so an invented claim cannot slip through.
+  const words = tokenize(text).filter((t) => !PLAIN.has(t));
+  const known = words.filter((t) => vocab.has(t) || asked.has(t)).length;
+  if (words.length >= 4 && known / words.length < MIN_GROUNDED) return no("ungrounded");
   if (!onTopic(question, text)) return no("off-topic");
   return { ok: true, text };
 }

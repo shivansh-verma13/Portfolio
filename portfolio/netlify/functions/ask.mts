@@ -115,8 +115,10 @@ export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
 
   const finish = (body: Record<string, unknown>, status: number, outcome: string, extra: Record<string, unknown> = {}) => {
     const ms = Date.now() - started;
-    log(JSON.stringify({ evt: "ask", id, outcome, status, ms, q: question.slice(0, 120), ...extra }));
-    for (const e of events) log(JSON.stringify({ id, ...e }));
+    // One line per request holds everything, so nothing is lost between log lines. "alert" is set when a quota
+    // or key problem happened: search the logs for  "alert":  to find them.
+    const alert = events.find((e) => e.evt === "quota");
+    log(JSON.stringify({ evt: "ask", id, outcome, status, ms, q: question.slice(0, 120), ...extra, ...(alert ? { alert: alert.kind } : {}), events }));
     return json({ ...body, trace: { id, ms } }, status);
   };
   const fallback = (reason: string, extra: Record<string, unknown> = {}) => finish({ ...FALLBACK, reason, ...extra }, 200, `fallback:${reason}`, extra);
