@@ -166,7 +166,7 @@ describe("answers carry the facts people ask for", () => {
   });
   it("the hire answer gives reasons, not just contact details", async () => {
     const a = await ask("Why should we hire him?");
-    expect(a.text).toMatch(/full-stack engineer/);
+    expect(a.text).toMatch(/agentic AI developer/);
     expect(a.text).not.toMatch(/@gmail\.com/);
   });
 });

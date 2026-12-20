@@ -14,7 +14,7 @@ const ROUTES: Record<string, Route> = {
   "/contact": { title: "Contact", nav: "contact", load: () => import("./pages/contact") },
 };
 
-const HOME_TITLE = "Shivansh Verma, full-stack and AI engineer";
+const HOME_TITLE = "Shivansh Verma, agentic AI and full-stack engineer";
 
 /** A small hash router. The home page is the markup already in `main`; it is set aside and put back, so its widgets keep working. */
 export function initRouter(main: HTMLElement): void {
