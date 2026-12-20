@@ -319,4 +319,13 @@ describe("cache, backup provider and cool-down", () => {
     expect(mixed).toEqual({ ok: true, text: "He cut EDMO reply time from 30-45 seconds to 4-10 seconds." });
     expect(checkAi("Shivansh previously founded a Python startup that was acquired by Google for millions of dollars.", "Does he know Python?", get("skills-python"))).toEqual({ ok: false, reason: "ungrounded" });
   });
+  it("drops a sentence that quotes only one end of a range from the notes", async () => {
+    const { checkAi } = await import("../src/agent/llm");
+    const { getPassage } = await import("../src/agent/retriever");
+    const top = [getPassage("edmo-speed")!];
+    const bad = checkAi("He sped the assistant up from 45 seconds down to 4 seconds.", "How fast is it?", top);
+    expect(bad.ok).toBe(false);
+    const good = checkAi("He cut the reply time from 30-45 seconds to 4-10 seconds.", "How fast is it?", top);
+    expect(good.ok).toBe(true);
+  });
 });
