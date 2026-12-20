@@ -2,7 +2,7 @@ import { GITHUB, render } from "./common";
 
 type Project = {
   title: string; blurb: string; big: string; tags: string[]; kinds: string[];
-  color: "y" | "p" | "s" | "w" | "i"; shape: 1 | 2 | 3 | 4; href?: string; steps?: string[];
+  color: "y" | "p" | "s" | "w" | "i"; shape: 1 | 2 | 3 | 4; href?: string; demo?: string; steps?: string[];
 };
 
 const PROJECTS: Project[] = [
@@ -12,16 +12,17 @@ const PROJECTS: Project[] = [
   { title: "Conversational AI at EDMO", blurb: "Chat, voice and SMS assistants for universities, with retrieval, guardrails and evaluations behind them. Used by CSU Global, PennWest and WGU.", big: "Replies in 4 to 10 seconds", tags: ["RAG", "FAISS", "Langfuse", "Vapi"], kinds: ["ai"], color: "s", shape: 2 },
   { title: "Chat with your documents", blurb: "Upload PDFs and ask questions. The server keeps a claim only if its quote and numbers appear in your document.", big: "Every answer is checked", tags: ["Next.js", "Express", "Postgres", "pgvector"], kinds: ["ai", "full"], color: "p", shape: 3, href: "#/work/doc-chat" },
   { title: "Email and document extractor", blurb: "Pulls data out of emails and documents for Slate CRM, with a person reviewing before anything is saved.", big: "About 40% less manual effort", tags: ["Slate CRM", "Human review"], kinds: ["ai"], color: "y", shape: 1 },
-  { title: "Notes", blurb: "A notes app with search, drafts that survive a refresh, and handling for two edits colliding.", big: "Full-stack app", tags: ["React", "Vite", "Express", "MongoDB"], kinds: ["full"], color: "w", shape: 4, href: "#/work/notes" },
-  { title: "Dashboard Builder", blurb: "Drag, resize and save dashboard blocks, with charts drawn on a canvas. PHP and MySQL, no dependencies, live on Railway.", big: "No dependencies", tags: ["PHP", "MySQL", "Canvas API"], kinds: ["full"], color: "s", shape: 3 },
-  { title: "VideoMeet", blurb: "A meeting workspace built on WebRTC, with a demo that needs no sign-up.", big: "Built on WebRTC", tags: ["React", "Tailwind", "WebRTC"], kinds: ["full"], color: "p", shape: 2 },
+  { title: "Notes", blurb: "Write and format notes, add text from PDFs, and find the passages you saved. Drafts survive a refresh, and edits that collide are caught. Try the sample notebook before signing in.", big: "Live demo", tags: ["React", "Vite", "Express", "MongoDB"], kinds: ["full"], color: "w", shape: 4, href: "#/work/notes", demo: "https://nottepaddapp.netlify.app/" },
+  { title: "Dashboard Builder", blurb: "Add, move, resize and save dashboard blocks, with rich text, image upload and bar and line charts drawn on a canvas. Plain PHP and MySQL, no dependencies.", big: "No dependencies", tags: ["PHP", "MySQL", "Canvas API"], kinds: ["full"], color: "s", shape: 3 },
+  { title: "VideoMeet", blurb: "A meeting workspace for preparing, joining and following up on client calls. The recruiter demo needs no account, and its calls are simulated.", big: "Recruiter demo", tags: ["React", "Tailwind", "WebRTC"], kinds: ["full"], color: "p", shape: 2, demo: "https://shivansh-verma13.github.io/Video-Meet/" },
   { title: "AI Companion", blurb: "A subscription app for chatting with AI versions of famous personalities, with billing, conversation history and filtering. Engagement rose 25%.", big: "Engagement up 25%", tags: ["Next.js", "Prisma", "MySQL", "Stripe"], kinds: ["ai", "full"], color: "y", shape: 1 },
 ];
 
 const FILTERS: [key: string, label: string][] = [["all", "All"], ["ai", "AI and agents"], ["full", "Full stack"], ["hack", "Hackathon"]];
 
 function row(p: Project): string {
-  const link = p.href ? `<div class="meta"><a class="cta" href="${p.href}">Read the case study</a></div>` : "";
+  const ctas = [p.href ? `<a class="cta" href="${p.href}">Read the case study</a>` : "", p.demo ? `<a class="cta o" href="${p.demo}" target="_blank" rel="noopener noreferrer">Try the live demo</a>` : ""].join("");
+  const link = ctas ? `<div class="meta">${ctas}</div>` : "";
   const steps = p.steps ? `<ol class="steps" aria-label="How it works">${p.steps.map((s) => `<li>${s}</li>`).join("")}</ol>` : "";
   return `<article class="row k k-${p.color} r${p.shape}" data-kinds="${p.kinds.join(" ")}"><div><h2>${p.title}</h2><p>${p.blurb}</p>${link}</div><div class="side"><span class="big">${p.big}</span><span class="tags">${p.tags.map((t) => `<span class="tag">${t}</span>`).join("")}</span>${steps}</div></article>`;
 }
