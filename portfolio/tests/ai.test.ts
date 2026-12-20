@@ -226,7 +226,8 @@ describe("cache, backup provider and cool-down", () => {
     expect(body.reason).toBe("model-unavailable");
     expect(body.detail.join(" ")).toMatch(/primary:llama-3.1-8b-instant:404/);
     expect(body.detail.join(" ")).toMatch(/primary:openai\/gpt-oss-20b:404/);
-    expect(body.detail.join(" ")).toMatch(/backup:gemini.*:404/);
+    expect(body.detail.join(" ")).toMatch(/backup:gemini-3.1-flash-lite:404/);
+    expect(body.detail.join(" ")).toMatch(/backup:gemini-3.8-flash:404/);
     expect(JSON.stringify(body)).not.toMatch(/groq-key|gem-key/);
   });
   it("builds providers from the environment", () => {
@@ -234,5 +235,26 @@ describe("cache, backup provider and cool-down", () => {
     expect(providers({ GROQ_API_KEY: "a", GEMINI_API_KEY: "b" } as NodeJS.ProcessEnv).map((p) => p.name)).toEqual(["primary", "backup"]);
     expect(providers({} as NodeJS.ProcessEnv)).toEqual([]);
     expect(providers({ LLM_API_KEY: "a", LLM_MODEL: "m1, m2" } as NodeJS.ProcessEnv)[0].models).toEqual(["m1", "m2"]);
+  });
+  it("splits questions between two providers, and says which one answered", async () => {
+    process.env.GEMINI_API_KEY = "gem-key";
+    vi.stubGlobal("fetch", vi.fn(async (...args: unknown[]) => new Response(JSON.stringify({ choices: [{ message: { content: GOOD } }] }))));
+    const seen = new Set<string>();
+    for (const q of ["How fast is your assistant?", "How fast is the EDMO assistant?", "How quick are EDMO replies?", "What is the EDMO reply time?", "How long do EDMO answers take?", "Reply speed at EDMO?"]) {
+      const body = await (await handle(post({ question: q }), { store: memoryStore(), cache: null })).json();
+      if (body.via) seen.add(String(body.via).split(":")[0]);
+    }
+    expect(seen).toEqual(new Set(["primary", "backup"]));
+  });
+  it("asks Gemini to think as little as possible", async () => {
+    process.env.GEMINI_API_KEY = "gem-key";
+    delete process.env.GROQ_API_KEY;
+    const f = vi.fn(async (..._a: unknown[]) => new Response(JSON.stringify({ choices: [{ message: { content: GOOD } }] })));
+    vi.stubGlobal("fetch", f);
+    await handle(post({ question: Q }), { store: memoryStore(), cache: null });
+    const sent = JSON.parse(String((f.mock.calls[0] as unknown as [string, { body: string }])[1].body));
+    expect(sent.model).toBe("gemini-3.1-flash-lite");
+    expect(sent.reasoning_effort).toBe("low");
+    expect(sent.max_tokens).toBeGreaterThanOrEqual(700);
   });
 });
