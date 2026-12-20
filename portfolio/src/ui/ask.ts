@@ -4,7 +4,10 @@ import { byId, reduce } from "./dom";
 import { startDemo } from "./demo";
 
 const STAGES: Stage[] = ["router", "retriever", "writer", "checker"];
-const LIVE_CAPTION = "Answers come from my résumé and project notes, written by a free AI model. I do not save your questions.";
+const LIVE_CAPTION = "AI-generated from my résumé and project notes. It can make mistakes. I do not save your questions.";
+
+/** Shown while the answer is on its way, so the page never looks stuck. */
+const THINKING = ["Thinking", "Reading his notes", "Connecting the dots", "Checking the facts", "Putting it together", "Almost there"];
 
 export type Trace = {
   start(): void;
@@ -35,10 +38,25 @@ export function initAsk(root: ParentNode = document, trace?: Trace): () => void 
     caption.textContent = LIVE_CAPTION;
   }
 
+  let spin: number | undefined;
+  function startThinking(): void {
+    let i = 0;
+    a.classList.add("thinking");
+    a.textContent = THINKING[0];
+    window.clearInterval(spin);
+    spin = window.setInterval(() => { i = Math.min(i + 1, THINKING.length - 1); a.textContent = THINKING[i]; }, 1400);
+  }
+  function stopThinking(): void {
+    window.clearInterval(spin);
+    a.classList.remove("thinking");
+  }
+
   function setBusy(on: boolean): void {
     busy = on;
     input.disabled = on;
     send.disabled = on;
+    send.textContent = on ? "Sending" : "Send";
+    form.classList.toggle("busy", on);
     chipBox.querySelectorAll("button").forEach((b) => { b.disabled = on; });
     a.setAttribute("aria-busy", String(on));
   }
@@ -50,11 +68,13 @@ export function initAsk(root: ParentNode = document, trace?: Trace): () => void 
     }
     return new Promise((resolve) => {
       let n = 0;
+      // About a second in total, however long the answer is.
+      const per = Math.max(2, Math.ceil(text.length / 60));
       a.classList.add("caret");
       const step = () => {
-        n++;
+        n = Math.min(text.length, n + per);
         a.textContent = text.slice(0, n);
-        if (n < text.length) setTimeout(step, 10);
+        if (n < text.length) setTimeout(step, 16);
         else { a.classList.remove("caret"); resolve(); }
       };
       step();
@@ -87,15 +107,23 @@ export function initAsk(root: ParentNode = document, trace?: Trace): () => void 
 
   async function submit(raw: string, refocus: boolean): Promise<void> {
     const question = raw.trim();
-    if (!question || busy) return;
+    if (busy) return;
+    if (!question) {
+      // Nothing typed: say so instead of doing nothing.
+      input.focus();
+      form.classList.remove("nudge");
+      void form.offsetWidth;
+      form.classList.add("nudge");
+      return;
+    }
     goLive();
     setBusy(true);
     agents.forEach((x) => x.classList.remove("on"));
     trace?.start();
     meta.replaceChildren();
     q.textContent = question;
-    a.textContent = "";
     input.value = "";
+    startThinking();
     try {
       const answer = await ask(question, {
         asked,
@@ -104,6 +132,8 @@ export function initAsk(root: ParentNode = document, trace?: Trace): () => void 
           trace?.stage(stage, status, info);
         },
       });
+      stopThinking();
+      a.textContent = "";
       a.dataset.writer = answer.writer;
       trace?.done(answer);
       await typeOut(answer.text);
@@ -111,6 +141,7 @@ export function initAsk(root: ParentNode = document, trace?: Trace): () => void 
       renderChips(answer.followups);
       showMeta(answer.sources, answer.checks.kept, answer.checks.dropped, answer.checks.dropped > 0, answer.writer === "ai", answer.ai);
     } catch {
+      stopThinking();
       a.classList.remove("caret");
       a.textContent = "Something went wrong. Try again.";
     } finally {

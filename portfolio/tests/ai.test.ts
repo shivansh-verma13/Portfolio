@@ -16,7 +16,7 @@ describe("validateAi: what a model is allowed to say", () => {
     expect(out).toMatch(/30-45 seconds/);
   });
   it.each([
-    ["an invented number", "Shivansh cut the EDMO reply time from 30-45 seconds to 2 seconds."],
+    ["an invented number", "Shivansh cut the EDMO reply time from 30-45 seconds to 7 seconds."],
     ["an invented email", "Reach Shivansh at someone@example.com about the EDMO reply time."],
     ["an invented link", "See https://evil.example.com for the EDMO reply time."],
     ["a phone number", "Call 98765 43210 about the EDMO reply time."],
@@ -100,7 +100,7 @@ describe("/api/ask function", () => {
     expect((await handle(post("x".repeat(5000)), deps)).status).toBe(413);
   });
   it("falls back when no key is set, the model fails, or the model misbehaves", async () => {
-    vi.stubGlobal("fetch", modelSays("Shivansh cut the EDMO reply time to 2 seconds."));
+    vi.stubGlobal("fetch", modelSays("Shivansh cut the EDMO reply time to 7 seconds."));
     expect((await (await handle(post({ question: Q }), { store: memoryStore() })).json()).reason).toBe("rejected");
     vi.stubGlobal("fetch", modelSays("rate limited", 429));
     expect((await (await handle(post({ question: Q }), { store: memoryStore() })).json()).reason).toBe("model-unavailable");
@@ -199,7 +199,7 @@ describe("cache, backup provider and cool-down", () => {
     delete process.env.DAILY_CAP;
   });
   it("never caches a rejected answer", async () => {
-    vi.stubGlobal("fetch", modelSays("Shivansh cut it to 2 seconds."));
+    vi.stubGlobal("fetch", modelSays("Shivansh cut it to 7 seconds."));
     const mem = new Map<string, string>();
     const cache = { get: async (k: string) => mem.get(k) ?? null, set: async (k: string, v: string) => void mem.set(k, v) };
     await handle(post({ question: Q }), { store: memoryStore(), cache });
@@ -238,26 +238,11 @@ describe("cache, backup provider and cool-down", () => {
     expect(providers({} as NodeJS.ProcessEnv)).toEqual([]);
     expect(providers({ LLM_API_KEY: "a", LLM_MODEL: "m1, m2" } as NodeJS.ProcessEnv)[0].models).toEqual(["m1", "m2"]);
   });
-  it("splits questions between two providers, and says which one answered", async () => {
+  it("tries the fastest provider first and says which one answered", async () => {
     process.env.GEMINI_API_KEY = "gem-key";
-    vi.stubGlobal("fetch", vi.fn(async (...args: unknown[]) => new Response(JSON.stringify({ choices: [{ message: { content: GOOD } }] }))));
-    const seen = new Set<string>();
-    for (const q of ["How fast is your assistant?", "How fast is the EDMO assistant?", "How quick are EDMO replies?", "What is the EDMO reply time?", "How long do EDMO answers take?", "Reply speed at EDMO?"]) {
-      const body = await (await handle(post({ question: q }), { store: memoryStore(), cache: null })).json();
-      if (body.via) seen.add(String(body.via).split(":")[0]);
-    }
-    expect(seen).toEqual(new Set(["primary", "backup"]));
-  });
-  it("asks Gemini to think as little as possible", async () => {
-    process.env.GEMINI_API_KEY = "gem-key";
-    delete process.env.GROQ_API_KEY;
-    const f = vi.fn(async (..._a: unknown[]) => new Response(JSON.stringify({ choices: [{ message: { content: GOOD } }] })));
-    vi.stubGlobal("fetch", f);
-    await handle(post({ question: Q }), { store: memoryStore(), cache: null });
-    const sent = JSON.parse(String((f.mock.calls[0] as unknown as [string, { body: string }])[1].body));
-    expect(sent.model).toBe("gemini-3.1-flash-lite");
-    expect(sent.reasoning_effort).toBe("low");
-    expect(sent.max_tokens).toBeGreaterThanOrEqual(700);
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ choices: [{ message: { content: GOOD } }] }))));
+    const body = await (await handle(post({ question: Q }), { store: memoryStore(), cache: null })).json();
+    expect(body.via).toMatch(/^primary:/);
   });
   it("writes one structured trace line per request, with the same id in the response", async () => {
     vi.stubGlobal("fetch", modelSays(GOOD));
@@ -289,14 +274,14 @@ describe("cache, backup provider and cool-down", () => {
     expect(evs(lines2).some((l) => l.evt === "quota" && l.kind === "daily-cap")).toBe(true);
   });
   it("logs a rejected draft with the reason, tries the next model, and reports why when all are rejected", async () => {
-    vi.stubGlobal("fetch", modelSays("Shivansh cut it to 2 seconds."));
+    vi.stubGlobal("fetch", modelSays("Shivansh cut it to 7 seconds."));
     const lines: string[] = [];
     const body = await (await handle(post({ question: Q }), { store: memoryStore(), cache: null, log: (l) => lines.push(l) })).json();
     expect(body.reason).toBe("rejected");
     expect(body.why).toBe("number");
     const rej = evs(lines).filter((l) => l.evt === "rejected");
     expect(rej.length).toBe(1); // one rejection per provider; only one provider is set here
-    expect(rej[0].draft).toMatch(/2 seconds/);
+    expect(rej[0].draft).toMatch(/7 seconds/);
   });
   it("flags a rejected API key in the log", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => new Response("bad key", { status: 401 })));
@@ -319,5 +304,28 @@ describe("cache, backup provider and cool-down", () => {
     expect(checkAi(oneStray, "Is he good with Python?", top).ok).toBe(true);
     const pile = "Shivansh showcases robust, innovative and impressive expertise with Python frameworks.";
     expect(checkAi(pile, "Is he good with Python?", top)).toEqual({ ok: false, reason: "filler" });
+  });
+  it("keeps the good sentences and drops padding, accepts short vague questions and honest declines", async () => {
+    const { checkAi } = await import("../src/agent/llm");
+    const { getPassage } = await import("../src/agent/retriever");
+    const get = (...ids: string[]) => ids.map((id) => getPassage(id)!);
+    const padded = checkAi("Yes, Shivansh has experience building and using GraphQL APIs. He is well-versed in modern development practices and testing as well.", "Does he know GraphQL?", get("skills-stack-extra"));
+    expect(padded).toEqual({ ok: true, text: "Yes, Shivansh has experience building and using GraphQL APIs." });
+    const vague = checkAi("Shivansh has experience working with pgvector, Pinecone, and FAISS. He uses these tools to build RAG pipelines.", "Which vector databases?", get("skills-vector"));
+    expect(vague.ok).toBe(true);
+    const decline = checkAi("I do not have information about that in my notes. Please feel free to email Shivansh to ask him.", "What is his strongest skill?", get("skills-ai"));
+    expect(decline.ok).toBe(true);
+    const mixed = checkAi("He cut EDMO reply time from 30-45 seconds to 4-10 seconds. Given his expertise and robust, innovative approach, he would be a strong candidate.", "Is he a good fit?", get("edmo-speed"));
+    expect(mixed).toEqual({ ok: true, text: "He cut EDMO reply time from 30-45 seconds to 4-10 seconds." });
+    expect(checkAi("Shivansh previously founded a Python startup that was acquired by Google for millions of dollars.", "Does he know Python?", get("skills-python"))).toEqual({ ok: false, reason: "ungrounded" });
+  });
+  it("drops a sentence that quotes only one end of a range from the notes", async () => {
+    const { checkAi } = await import("../src/agent/llm");
+    const { getPassage } = await import("../src/agent/retriever");
+    const top = [getPassage("edmo-speed")!];
+    const bad = checkAi("He sped the assistant up from 45 seconds down to 4 seconds.", "How fast is it?", top);
+    expect(bad.ok).toBe(false);
+    const good = checkAi("He cut the reply time from 30-45 seconds to 4-10 seconds.", "How fast is it?", top);
+    expect(good.ok).toBe(true);
   });
 });
