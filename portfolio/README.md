@@ -30,9 +30,16 @@ Site configuration → Environment variables and add:
 | `GROQ_API_KEY` (or `LLM_API_KEY`) | Key for any OpenAI-compatible service. Use a free key with no card on file. |
 | `LLM_MODEL` | Optional. Defaults to `llama-3.1-8b-instant`. |
 | `LLM_BASE_URL` | Optional. Defaults to `https://api.groq.com/openai/v1`. |
+| `GEMINI_API_KEY` (or `LLM2_API_KEY`) | Optional backup provider, used when the main one is out of quota. Also `LLM2_BASE_URL`, `LLM2_MODEL`. |
 | `DAILY_CAP` | Optional. Most model calls per day. Defaults to 300. |
 
 Then redeploy. Never commit a key.
+
+## Keeping free limits from running out
+
+- The suggested and follow-up questions have ready-made, checked answers in `src/data/answers.json`. They need no model.
+- Any other answer the model writes is cached (Netlify Blobs), so the same question costs nothing the second time.
+- If the main provider is out of quota, the backup is tried. If both fail, the built-in writer answers.
 
 ## Abuse limits
 

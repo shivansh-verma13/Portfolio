@@ -53,7 +53,7 @@ export function check(text: string, top: Passage[]): { text: string; kept: numbe
 
 /** Words too common in recruiter questions to prove an answer is about the topic asked. */
 const GENERIC = new Set(
-  "build built experience year work worked working used use using good great skill project projects role company startup".split(" ").flatMap(tokenize),
+  "build built experience year work worked working used use using good great skill project projects role company startup many much long often".split(" ").flatMap(tokenize),
 );
 
 /**
