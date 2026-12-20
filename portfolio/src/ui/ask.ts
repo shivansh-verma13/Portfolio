@@ -4,7 +4,7 @@ import { byId, reduce } from "./dom";
 import { startDemo } from "./demo";
 
 const STAGES: Stage[] = ["router", "retriever", "writer", "checker"];
-const LIVE_CAPTION = "Answers come from my résumé and project notes. Nothing you type leaves your browser.";
+const LIVE_CAPTION = "Answers come from my résumé and project notes, written by a free AI model. I do not save your questions.";
 
 export type Trace = {
   start(): void;
@@ -26,6 +26,7 @@ export function initAsk(root: ParentNode = document, trace?: Trace): () => void 
 
   let stopDemo: (() => void) | null = startDemo({ q, a, agents });
   let busy = false;
+  const asked: string[] = [];
 
   function goLive(): void {
     if (!stopDemo) return;
@@ -60,7 +61,13 @@ export function initAsk(root: ParentNode = document, trace?: Trace): () => void 
     });
   }
 
-  function showMeta(sources: { title: string }[], kept: number, dropped: number, showChecks: boolean): void {
+  function showMeta(sources: { title: string }[], kept: number, dropped: number, showChecks: boolean, ai = false): void {
+    if (ai) {
+      const tag = document.createElement("span");
+      tag.className = "checked";
+      tag.textContent = "Written by an AI model from my notes";
+      meta.append(tag);
+    }
     for (const s of sources) {
       const chip = document.createElement("span");
       chip.className = "src";
@@ -88,6 +95,7 @@ export function initAsk(root: ParentNode = document, trace?: Trace): () => void 
     input.value = "";
     try {
       const answer = await ask(question, {
+        asked,
         onStage: (stage, status, info) => {
           if (status === "start") agents[STAGES.indexOf(stage)]?.classList.add("on");
           trace?.stage(stage, status, info);
@@ -96,7 +104,9 @@ export function initAsk(root: ParentNode = document, trace?: Trace): () => void 
       a.dataset.writer = answer.writer;
       trace?.done(answer);
       await typeOut(answer.text);
-      showMeta(answer.sources, answer.checks.kept, answer.checks.dropped, answer.checks.dropped > 0);
+      asked.push(question);
+      renderChips(answer.followups);
+      showMeta(answer.sources, answer.checks.kept, answer.checks.dropped, answer.checks.dropped > 0, answer.writer === "ai");
     } catch {
       a.classList.remove("caret");
       a.textContent = "Something went wrong. Try again.";
@@ -112,14 +122,19 @@ export function initAsk(root: ParentNode = document, trace?: Trace): () => void 
   });
   input.addEventListener("focus", goLive);
 
-  for (const text of suggestedQuestions.slice(0, 3)) {
-    const chip = document.createElement("button");
-    chip.type = "button";
-    chip.className = "qchip";
-    chip.textContent = text;
-    chip.addEventListener("click", () => { goLive(); void submit(text, false); });
-    chipBox.append(chip);
+  function renderChips(texts: string[]): void {
+    chipBox.replaceChildren(
+      ...texts.map((text) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "qchip";
+        chip.textContent = text;
+        chip.addEventListener("click", () => { goLive(); void submit(text, false); });
+        return chip;
+      }),
+    );
   }
+  renderChips(suggestedQuestions.slice(0, 3));
 
   return () => stopDemo?.();
 }

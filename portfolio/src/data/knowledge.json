@@ -1687,7 +1687,7 @@
 {
 "id": "this-site",
 "title": "How this assistant works",
-"text": "This assistant runs in your browser. A router uses plain rules first, then a retriever ranks passages from his résumé and project notes. A writer picks the matching sentences from those passages. A checker drops any sentence whose numbers are not in the sources. It only answers questions about Shivansh. Nothing you type is sent to a server and no paid API is used.",
+"text": "A router uses plain rules first, then a retriever ranks passages from his résumé and project notes. A small AI model writes the reply in plain English from only those passages. A checker drops any sentence with a number or link that is not in the sources. If the model is busy or unavailable, a built-in writer answers instead. It only answers questions about Shivansh, and questions are not saved.",
 "tags": [
 "assistant",
 "site",
