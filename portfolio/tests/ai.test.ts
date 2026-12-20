@@ -305,4 +305,18 @@ describe("cache, backup provider and cool-down", () => {
     const pile = "Shivansh showcases robust, innovative and impressive expertise with Python frameworks.";
     expect(checkAi(pile, "Is he good with Python?", top)).toEqual({ ok: false, reason: "filler" });
   });
+  it("keeps the good sentences and drops padding, accepts short vague questions and honest declines", async () => {
+    const { checkAi } = await import("../src/agent/llm");
+    const { getPassage } = await import("../src/agent/retriever");
+    const get = (...ids: string[]) => ids.map((id) => getPassage(id)!);
+    const padded = checkAi("Yes, Shivansh has experience building and using GraphQL APIs. He is well-versed in modern development practices and testing as well.", "Does he know GraphQL?", get("skills-stack-extra"));
+    expect(padded).toEqual({ ok: true, text: "Yes, Shivansh has experience building and using GraphQL APIs." });
+    const vague = checkAi("Shivansh has experience working with pgvector, Pinecone, and FAISS. He uses these tools to build RAG pipelines.", "Which vector databases?", get("skills-vector"));
+    expect(vague.ok).toBe(true);
+    const decline = checkAi("I do not have information about that in my notes. Please feel free to email Shivansh to ask him.", "What is his strongest skill?", get("skills-ai"));
+    expect(decline.ok).toBe(true);
+    const mixed = checkAi("He cut EDMO reply time from 30-45 seconds to 4-10 seconds. Given his expertise and robust, innovative approach, he would be a strong candidate.", "Is he a good fit?", get("edmo-speed"));
+    expect(mixed).toEqual({ ok: true, text: "He cut EDMO reply time from 30-45 seconds to 4-10 seconds." });
+    expect(checkAi("Shivansh previously founded a Python startup that was acquired by Google for millions of dollars.", "Does he know Python?", get("skills-python"))).toEqual({ ok: false, reason: "ungrounded" });
+  });
 });

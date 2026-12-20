@@ -1851,5 +1851,45 @@
 "infrastructure as code",
 "deployment"
 ]
+},
+{
+"id": "stack-overview",
+"title": "Tech stack overview",
+"text": "Shivansh's core stack is Python and TypeScript, with FastAPI, NestJS and Node.js on the back end and React, Next.js and Angular on the front end. For data he uses PostgreSQL, MongoDB, pgvector and Pinecone. He builds AI with LangChain, LlamaIndex, RAG and multi-agent systems, and works with AWS, GCP and Docker.",
+"tags": [
+"stack",
+"tech",
+"technology",
+"technologies",
+"skills",
+"strongest",
+"strength",
+"strengths",
+"expertise",
+"good",
+"best",
+"main",
+"key",
+"top",
+"tools",
+"languages",
+"frameworks"
+],
+"aliases": [
+"tech stack",
+"technology stack",
+"his stack",
+"strongest skill",
+"best skill",
+"top skills",
+"main skills",
+"key skills",
+"core skills",
+"what is he good at",
+"what are his skills",
+"skills overview",
+"skills",
+"technologies"
+]
 }
 ]
