@@ -1148,7 +1148,7 @@
 {
 "id": "skills-frontend",
 "title": "Front-end skills",
-"text": "Shivansh's front-end skills are React.js, Next.js, Angular, Vue.js, Redux, HTML5, CSS3 and Tailwind CSS. He also uses JavaScript (ES6+), TypeScript, Material UI and React Bootstrap. He has about 2 years of React.js and Redux experience.",
+"text": "Shivansh's front-end skills are React.js, Next.js, Angular, Vue.js, Redux with Redux Toolkit and RTK Query, HTML5, CSS3 and Tailwind CSS. He also uses JavaScript (ES6+), TypeScript, Material UI and React Bootstrap. He has about 2 years of React.js and Redux experience.",
 "tags": [
 "skills",
 "frontend",
@@ -1164,7 +1164,11 @@
 "ui",
 "web",
 "stack",
-"javascript"
+"javascript",
+"redux toolkit",
+"rtk",
+"rtk query",
+"toolkit"
 ],
 "aliases": [
 "frontend",
@@ -1180,7 +1184,10 @@
 "html css",
 "web development",
 "do you know react",
-"do you know angular"
+"do you know angular",
+"redux toolkit",
+"rtk query",
+"rtk"
 ]
 },
 {
@@ -1687,7 +1694,7 @@
 {
 "id": "this-site",
 "title": "How this assistant works",
-"text": "A router uses plain rules first, then a retriever ranks passages from his résumé and project notes. A small AI model writes the reply in plain English from only those passages. A checker drops any sentence with a number or link that is not in the sources. If the model is busy or unavailable, a built-in writer answers instead. It only answers questions about Shivansh, and questions are not saved.",
+"text": "A router uses plain rules first, then a retriever ranks passages from his résumé and project notes. An AI model writes the reply in plain English from only those passages. A checker drops any sentence with a number or link that is not in the sources. If the model is busy or unavailable, a built-in writer answers instead. It only answers questions about Shivansh, and questions are not saved. As with any AI, it can make mistakes.",
 "tags": [
 "assistant",
 "site",
@@ -1704,6 +1711,145 @@
 "is this chatgpt",
 "is my data sent",
 "privacy"
+]
+},
+{
+"id": "about",
+"title": "About Shivansh",
+"text": "Shivansh Verma is an agentic AI developer who also builds the full stack. He is a Software Developer at EDMO (iSchoolConnect) in Noida, where he builds multi-agent chatbots, voicebots and SMS bots that universities such as CSU Global, PennWest and WGU use. He cut the assistant's reply time from 30-45 seconds to 4-10 seconds. He has 2+ years of experience and a B.Tech in Artificial Intelligence and Data Science from USAR, GGSIPU EDC, Delhi, and he won 1st Prize at the iSchoolConnect hackathon in July 2025.",
+"tags": [
+"about",
+"intro",
+"introduction",
+"overview",
+"summary",
+"profile",
+"who",
+"background",
+"developer",
+"agentic",
+"ai",
+"engineer"
+],
+"aliases": [
+"who is shivansh",
+"about shivansh",
+"tell me about shivansh",
+"introduce shivansh",
+"what does shivansh do",
+"overview",
+"summary",
+"his background",
+"who is he"
+]
+},
+{
+"id": "skills-agents",
+"title": "Agent skills",
+"text": "Shivansh has built tool-calling agents that look things up in a database, draft replies and send email or SMS. He has worked with MCP servers and built agent workflows with LangGraph, CrewAI and AutoGen. He has also built voice agents with Vapi.",
+"tags": [
+"agents",
+"agentic",
+"tool",
+"calling",
+"mcp",
+"langgraph",
+"crewai",
+"autogen",
+"voice",
+"vapi",
+"workflow",
+"orchestration",
+"ai"
+],
+"aliases": [
+"tool calling",
+"tool-calling agents",
+"mcp",
+"mcp server",
+"mcp servers",
+"model context protocol",
+"langgraph",
+"crewai",
+"autogen",
+"agent frameworks",
+"voice agents",
+"vapi",
+"agentic ai",
+"agent workflows"
+]
+},
+{
+"id": "skills-llm-extra",
+"title": "Search, fine-tuning and safety",
+"text": "Shivansh has built hybrid and re-ranked search that mixes keyword and vector search. He has fine-tuned a model himself and traces LLM calls with Langfuse. He builds defences against prompt injection and data leaks.",
+"tags": [
+"hybrid",
+"search",
+"rerank",
+"reranking",
+"re-ranked",
+"fine-tuning",
+"finetuning",
+"langfuse",
+"tracing",
+"prompt",
+"injection",
+"guardrails",
+"security",
+"llm",
+"rag"
+],
+"aliases": [
+"hybrid search",
+"re-ranking",
+"reranker",
+"fine tuning",
+"fine-tuning",
+"finetune",
+"langfuse",
+"tracing",
+"observability",
+"prompt injection",
+"jailbreak",
+"guardrails",
+"llm security"
+]
+},
+{
+"id": "skills-stack-extra",
+"title": "APIs, testing and deployment",
+"text": "Shivansh has built and used GraphQL APIs. He writes tests with Jest, Vitest and Cypress. He has deployed with Kubernetes or Terraform.",
+"tags": [
+"graphql",
+"testing",
+"tests",
+"jest",
+"vitest",
+"cypress",
+"kubernetes",
+"k8s",
+"terraform",
+"deploy",
+"deployment",
+"infrastructure",
+"iac",
+"api"
+],
+"aliases": [
+"graphql",
+"testing",
+"unit tests",
+"jest",
+"vitest",
+"cypress",
+"end to end testing",
+"e2e",
+"kubernetes",
+"k8s",
+"terraform",
+"infrastructure as code",
+"deployment"
 ]
 }
 ]

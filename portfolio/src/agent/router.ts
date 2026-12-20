@@ -32,6 +32,8 @@ const WHY_HIRE = /\bwhy\b.*\b(hire|pick|choose|select)\b|\b(strengths?|selling p
 const CONTACT =
   /\b(contact|get in touch|reach (you|him|out)|hire|your (email|github|linkedin)|his (email|github|linkedin)|email (you|him|address)|linkedin|github)\b|^email\b/;
 const IDENTITY = /\b(who are you|what are you|who is this|introduce yourself|what is your name|what's your name|whats your name)\b/;
+const INTRO =
+  /\b(who (is|s) (he|shivansh|this guy|the (developer|candidate))|tell me (more )?about (shivansh|him|yourself|himself|you)|(introduce|describe|summari[sz]e) (shivansh|him|himself)|what (does|do) (shivansh|he|you) do|(give|show) me (a |an )?(quick |short )?(summary|overview|intro|introduction)|(his|your) (background|profile|story)|overview of (shivansh|him))\b/;
 const THIS_SITE =
   /\b(how (does|do) (this|the|it|you) (assistant|site|website|chat|bot|work|works)|this (assistant|site|website|bot)|are you (an? )?(ai|bot|human|real|chatgpt|robot))\b/;
 const LOCATION = /\b(where (do you|does he|are you|is he) (live|based|from)|your location|his location|which city|what city|where.*\bbased)\b/;
@@ -54,6 +56,7 @@ export function route(question: string): Route {
     return { kind: "rule", passageIds: [], reply: "Hi. I answer questions about Shivansh's work, projects and background. Try one of the questions below." };
   }
   if (IDENTITY.test(q)) return { kind: "rule", passageIds: [], reply: IDENTITY_REPLY };
+  if (INTRO.test(plain)) return { kind: "rule", passageIds: ["about"] };
   if (THIS_SITE.test(q)) return { kind: "rule", passageIds: ["this-site"] };
   if (WHY_HIRE.test(q)) return { kind: "rule", passageIds: ["why-hire"] };
   if (CONTACT.test(q)) return { kind: "rule", passageIds: ["contact"] };

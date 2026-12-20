@@ -1,5 +1,5 @@
 import { route } from "../../src/agent/router";
-import { retrieve } from "../../src/agent/retriever";
+import { retrieve, getPassage } from "../../src/agent/retriever";
 import { buildMessages, checkAi, CHECK_VERSION } from "../../src/agent/llm";
 import { normalizeQuestion } from "../../src/agent/curated";
 import { takeDaily, type CounterStore } from "../../src/agent/usage";
@@ -88,7 +88,7 @@ async function callModel(p: Provider, model: string, messages: unknown): Promise
   // and leave room in max_tokens for it.
   const gptOss = model.startsWith("openai/gpt-oss");
   const gemini = model.startsWith("gemini");
-  const extra = gptOss ? { reasoning_effort: "low", include_reasoning: false } : gemini ? { reasoning_effort: "low" } : {};
+  const extra = gptOss ? { reasoning_effort: "low", include_reasoning: false } : gemini ? { reasoning_effort: model.includes("lite") ? "minimal" : "low" } : {};
   const res = await fetch(`${p.base.replace(/\/$/, "")}/chat/completions`, {
     method: "POST",
     headers: { "content-type": "application/json", authorization: `Bearer ${p.key}` },
@@ -146,8 +146,11 @@ export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
   if (route(question).kind !== "retrieve") return fallback("rule");
   const hits = retrieve(question);
   if (!hits.length) return fallback("no-match");
-  const top = hits.map((h) => h.passage);
-  const sources = top.map(({ id: pid, title }) => ({ id: pid, title }));
+  const found = hits.map((h) => h.passage);
+  // The model always also gets the short intro, so a vague question ("what is he like?") still has something to go on.
+  const about = getPassage("about");
+  const top = about && !found.some((p) => p.id === about.id) ? [...found, about] : found;
+  const sources = found.map(({ id: pid, title }) => ({ id: pid, title }));
 
   // A question already answered (with these same notes) costs nothing.
   const cache = deps.cache === undefined ? await blobs("ask-cache") : deps.cache;
@@ -157,10 +160,8 @@ export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
     if (hit) return finish({ text: hit, sources, cached: true }, 200, "cache-hit", { cached: true });
   } catch { /* cache down: carry on */ }
 
-  // With two providers, split the questions between them (by the question's fingerprint) so both free quotas
-  // are used and each one is exercised. If the first choice fails, the other is tried.
+  // Fastest first (Groq), the other one when it is out of quota or failing.
   const chain = providers();
-  if (chain.length > 1 && parseInt(fingerprint.slice(0, 2), 16) % 2 === 1) chain.reverse();
   if (!chain.length) return fallback("not-configured");
 
   const counter = deps.store === undefined ? await blobs("ask-usage").then(asCounter) : deps.store;
