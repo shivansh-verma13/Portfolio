@@ -1642,7 +1642,7 @@
 {
 "id": "why-hire",
 "title": "Why hire Shivansh",
-"text": "Shivansh is an agentic AI developer who also builds the full stack, and he ships products end to end. At EDMO he cut multi-agent reply time from 30-45 seconds to 4-10 seconds. He engineers Angular and Next.js modules for 1,000+ users, and his Slate CRM automation reduced manual data processing by 40%.",
+"text": "Shivansh is an agentic AI developer who also builds the full stack, and he ships products end to end. His biggest strengths are shipping AI products from idea to production for real users across chat, voice and SMS, speed and performance, and full-stack range from React and Angular to NestJS and FastAPI. At EDMO he cut multi-agent reply time from 30-45 seconds to 4-10 seconds, and his Slate CRM automation reduced manual data processing by 40%.",
 "tags": [
 "hire",
 "strengths",
@@ -1657,7 +1657,10 @@
 "why should we hire him",
 "why hire you",
 "what makes you stand out",
-"your strengths"
+"your strengths",
+"biggest strength",
+"greatest strength",
+"what is he best at"
 ]
 },
 {
@@ -1890,6 +1893,108 @@
 "skills overview",
 "skills",
 "technologies"
+]
+},
+{
+"id": "edmo-impact",
+"title": "Impact at EDMO",
+"text": "At EDMO, Shivansh designed the agent architecture, not just built it. He cut the cost of each chat and raised answer accuracy. He also handles production incidents in the chat, voice and SMS bots.",
+"tags": [
+"edmo",
+"impact",
+"cost",
+"accuracy",
+"incidents",
+"production",
+"architecture",
+"design",
+"tokens",
+"debugging",
+"on-call",
+"ownership"
+],
+"aliases": [
+"llm cost",
+"reduce cost",
+"token cost",
+"answer accuracy",
+"improve accuracy",
+"production incidents",
+"production issues",
+"debugging production",
+"agent architecture",
+"system design",
+"what impact",
+"his impact",
+"achievements"
+]
+},
+{
+"id": "workflow",
+"title": "Tools and workflow",
+"text": "Shivansh builds with AI coding tools such as Claude Code. He uses GitHub Actions for CI/CD and Postman for API testing. He works in Agile sprints with Jira.",
+"tags": [
+"workflow",
+"tools",
+"claude",
+"code",
+"ai",
+"coding",
+"assistants",
+"github",
+"actions",
+"ci",
+"cd",
+"postman",
+"api",
+"testing",
+"agile",
+"jira",
+"sprints",
+"scrum",
+"process"
+],
+"aliases": [
+"claude code",
+"ai coding tools",
+"copilot",
+"cursor",
+"github actions",
+"ci cd",
+"postman",
+"api testing",
+"agile",
+"jira",
+"scrum",
+"sprints",
+"workflow",
+"how does he work",
+"development process"
+]
+},
+{
+"id": "projects-extra",
+"title": "More projects",
+"text": "Shivansh built and shipped Chat with your documents. He has also built an Electron desktop app of his own, beyond the desktop features at SecureBlink.",
+"tags": [
+"projects",
+"interview",
+"lab",
+"chat",
+"documents",
+"electron",
+"desktop",
+"app",
+"side",
+"personal",
+"shipped"
+],
+"aliases": [
+"electron app",
+"desktop app",
+"side projects",
+"personal projects",
+"chat with your documents"
 ]
 }
 ]
