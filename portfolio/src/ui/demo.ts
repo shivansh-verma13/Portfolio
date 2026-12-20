@@ -50,7 +50,15 @@ export function startDemo({ q, a, agents }: Els): () => void {
 
   const onChange = () => { clear(); run(); };
   reduce.addEventListener("change", onChange);
-  run();
+  if (reduce.matches) run();
+  else {
+    // First impression: show a finished exchange at once instead of an empty card, then keep looping.
+    q.textContent = SCRIPT[0][0];
+    a.textContent = SCRIPT[0][1];
+    agents.forEach((x) => x.classList.add("on"));
+    i = 1;
+    later(run, 5200);
+  }
 
   return () => {
     clear();

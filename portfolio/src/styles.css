@@ -8,7 +8,7 @@
 @keyframes d2{to{transform:translate(-240px,200px) scale(.9)}}
 @keyframes d3{to{transform:translate(-200px,-120px) scale(1.2)}}
 .sh{position:absolute;width:60px;height:60px;animation:fl 9s ease-in-out infinite alternate}
-.s1{background:#FFD84D;border-radius:28px 28px 28px 6px;left:1.5%;top:630px}@media(max-width:900px){.s1{display:none}}
+.s1{background:#FFD84D;border-radius:28px 28px 28px 6px;left:1.5%;top:630px}@media(max-width:900px){.s1{display:none}}@media(max-width:700px){.s2{display:none}}
 .s2{background:#FF9DBA;border-radius:28px 28px 6px 28px;right:4%;top:300px;animation-delay:-3s;animation-duration:11s}
 .s3{background:#9AD7FF;border-radius:28px 6px 28px 28px;right:13%;top:760px;animation-delay:-6s;animation-duration:13s}
 @keyframes fl{to{transform:translateY(-32px) rotate(16deg)}}
