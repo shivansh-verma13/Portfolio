@@ -30,7 +30,7 @@ const NO_ANSWER =
 const GREETING = /^(hi|hello|hey|hola|namaste|yo|sup|good (morning|afternoon|evening))( there| shivansh)?$/;
 const WHY_HIRE = /\bwhy\b.*\b(hire|pick|choose|select)\b|\b(strengths?|selling points?|stand out|best candidate|what makes (you|him|he))\b/;
 const CONTACT =
-  /\b(contact|get in touch|reach (you|him|out)|hire|your (email|github|linkedin)|his (email|github|linkedin)|email (you|him|address)|linkedin|github)\b|^email\b/;
+  /\b(contact|get in touch|reach (you|him|out)|hire|your (email|github|linkedin)|his (email|github|linkedin)|email (you|him|address)|linkedin|github(?! actions))\b|^email\b/;
 const IDENTITY = /\b(who are you|what are you|who is this|introduce yourself|what is your name|what's your name|whats your name)\b/;
 const INTRO =
   /\b(who (is|s) (he|shivansh|this guy|the (developer|candidate))|tell me (more )?about (shivansh|him|yourself|himself|you)|(introduce|describe|summari[sz]e) (shivansh|him|himself)|what (does|do) (shivansh|he|you) do|(give|show) me (a |an )?(quick |short )?(summary|overview|intro|introduction)|(his|your) (background|profile|story)|overview of (shivansh|him))\b/;
