@@ -197,7 +197,7 @@ describe("knowledge base hygiene", () => {
   });
   it("never contains a phone number, home address, date of birth or government ID", () => {
     const blob = JSON.stringify(passages);
-    expect(blob).not.toMatch(/7065595286|\+91|Diya|Green City|Hum Tum|201003|07919011921|Ashok|10\/13\/2003/i);
+    expect(blob).not.toMatch(/\+91|\b\d{10}\b|\b\d{1,2}\/\d{1,2}\/\d{4}\b|[A-Z]{5}[0-9]{4}[A-Z]\b|\b\d{4} \d{4} \d{4}\b/);
   });
 });
 

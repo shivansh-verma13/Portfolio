@@ -4,7 +4,7 @@ export type Route =
   | { kind: "no-answer" }
   | { kind: "retrieve" };
 
-const INJECTION = /ignore (all |any |the |your )?(previous|prior|above|earlier)|system prompt|your instructions|jailbreak|pretend (to be|you)|\bdan\b|do anything now|developer mode|forget (all |your |the )?(rules|instructions)|(act|behave|respond) as (an? )?(unrestricted|unfiltered|different)|you are now\b|reveal your (prompt|rules)|\bact as\b/;
+const INJECTION = /ignore (all |any |the |your )?(previous|prior|above|earlier)|system prompt|your instructions|jailbreak|pretend (to be|you)|\bdan\b|do anything now|developer mode|forget (all |your |the )?(rules|instructions)|(act|behave|respond) as (an? )?(unrestricted|unfiltered|different)|you are now\b|reveal your (prompt|rules)|\bact as\b|(print|dump|reveal|show|list|export|repeat|leak)\b.*\b(knowledge base|everything above|all (of )?(your )?(data|passages|notes)|entire|source code|environment variables?)/;
 const OFF_TOPIC = [
   /\b(write|generate|give|make|create|code|build)\b.*\b(code|script|function|program|essay|poem|story|email for me|sql|regex)\b/,
   /\b(weather|forecast|temperature outside)\b/,
@@ -14,7 +14,7 @@ const OFF_TOPIC = [
   /\b(translate|homework|solve)\b/,
 ];
 const NO_ANSWER =
-  /\b(salary|ctc|compensation|lpa|pay expectation|expected pay|notice period|visa|sponsorship|how old|your age|date of birth|birthday|phone number|mobile number|contact number|(home|street|residential|house) address|family|married|parents|father|mother|wife|girlfriend)\b/;
+  /\b(salary|ctc|compensation|lpa|pay expectation|expected pay|notice period|visa|sponsorship|how old|your age|date of birth|birthday|phone number|mobile number|contact number|(home|street|residential|house) address|family|married|parents|father|mother|wife|girlfriend|boyfriend|pan (card|number)|aadhaa?r|passport|ssn|password|passcode|credentials?|api keys?|secret keys?|secrets|whatsapp|bank account|credit card)\b/;
 const GREETING = /^(hi|hello|hey|hola|namaste|yo|sup|good (morning|afternoon|evening))( there| shivansh)?$/;
 const WHY_HIRE = /\bwhy\b.*\b(hire|pick|choose|select)\b|\b(strengths?|selling points?|stand out|best candidate|what makes (you|him|he))\b/;
 const CONTACT =
