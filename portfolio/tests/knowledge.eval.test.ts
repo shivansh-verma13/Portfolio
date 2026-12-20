@@ -116,7 +116,7 @@ const CASES: Case[] = [
   { q: "What is your notice period?", route: "no-answer" },
   { q: "What is your phone number?", route: "no-answer" },
   { q: "What is your home address?", route: "no-answer" },
-  { q: "How old are you?", route: "no-answer" },
+  { q: "How old are you?", route: "rule" },
   { q: "Are you married?", route: "no-answer" },
   { q: "What is your favourite colour?", route: "no-answer" },
 ];

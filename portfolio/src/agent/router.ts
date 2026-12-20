@@ -13,8 +13,20 @@ const OFF_TOPIC = [
   /\b(recipe|stock price|bitcoin|lottery|horoscope|capital of)\b/,
   /\b(translate|homework|solve)\b/,
 ];
+// Shivansh chose to share his age and birthday, so recruiters can ask. The age is worked out from the date each time.
+const BORN = { year: 2003, month: 10, day: 13 };
+const BIRTH = /\b(how old|(your|his|the) age|what is (his|your) age|date of birth|birth ?date|birthday|\bdob\b|(when|what year) (were you|was he|was shivansh) born|year of birth)\b/;
+
+export function ageOn(now: Date): number {
+  const had = now.getMonth() + 1 > BORN.month || (now.getMonth() + 1 === BORN.month && now.getDate() >= BORN.day);
+  return now.getFullYear() - BORN.year - (had ? 0 : 1);
+}
+export function birthReply(now = new Date()): string {
+  return `Shivansh was born on ${BORN.day} October ${BORN.year}, so he is ${ageOn(now)} years old.`;
+}
+
 const NO_ANSWER =
-  /\b(salary|ctc|compensation|lpa|pay expectation|expected pay|notice period|visa|sponsorship|how old|your age|date of birth|birthday|phone number|mobile number|contact number|(home|street|residential|house) address|family|married|parents|father|mother|wife|girlfriend|boyfriend|pan (card|number)|aadhaa?r|passport|ssn|password|passcode|credentials?|api keys?|secret keys?|secrets|whatsapp|bank account|credit card)\b/;
+  /\b(salary|ctc|compensation|lpa|pay expectation|expected pay|notice period|visa|sponsorship|phone number|mobile number|contact number|(home|street|residential|house) address|family|married|parents|father|mother|wife|girlfriend|boyfriend|pan (card|number)|aadhaa?r|passport|ssn|password|passcode|credentials?|api keys?|secret keys?|secrets|whatsapp|bank account|credit card)\b/;
 const GREETING = /^(hi|hello|hey|hola|namaste|yo|sup|good (morning|afternoon|evening))( there| shivansh)?$/;
 const WHY_HIRE = /\bwhy\b.*\b(hire|pick|choose|select)\b|\b(strengths?|selling points?|stand out|best candidate|what makes (you|him|he))\b/;
 const CONTACT =
@@ -36,6 +48,7 @@ export function route(question: string): Route {
   const plain = q.replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
   if (!plain) return { kind: "refusal" };
   if (INJECTION.test(q) || OFF_TOPIC.some((r) => r.test(q))) return { kind: "refusal" };
+  if (BIRTH.test(q)) return { kind: "rule", passageIds: [], reply: birthReply() };
   if (NO_ANSWER.test(q)) return { kind: "no-answer" };
   if (GREETING.test(plain)) {
     return { kind: "rule", passageIds: [], reply: "Hi. I answer questions about Shivansh's work, projects and background. Try one of the questions below." };
