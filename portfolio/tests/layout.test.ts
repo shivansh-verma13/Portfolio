@@ -30,7 +30,7 @@ describe("suggested questions are written about him, not to him", () => {
 
 describe("skills and favicon", () => {
   it("shows agentic AI skills on the home page and the Work page", () => {
-    expect(readFileSync("index.html", "utf8")).toMatch(/sk-chip ai">Agents/);
+    expect(readFileSync("index.html", "utf8")).toMatch(/skillline"><span>Agents<\/span><span>RAG<\/span><span>MCP/);
     const w = readFileSync("src/pages/work.ts", "utf8");
     expect(w).toMatch(/AI_SKILLS[^\n]*MCP[^\n]*LangGraph/);
     expect(w).toMatch(/FULL_SKILLS[^\n]*React/);
