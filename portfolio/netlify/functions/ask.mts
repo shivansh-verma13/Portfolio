@@ -81,7 +81,11 @@ export function providers(env = process.env): Provider[] {
 
 // Providers that just said "slow down" are skipped for a minute (per running instance).
 const coolUntil = new Map<string, number>();
-export const resetCooldowns = () => coolUntil.clear();
+/** Models a provider said it does not have (400/404). Remembered for a while so every question does not pay for the same miss. */
+const missing = new Map<string, number>();
+const MISSING_MS = 10 * 60_000;
+const isMissing = (p: string, model: string) => (missing.get(`${p}|${model}`) ?? 0) > Date.now();
+export const resetCooldowns = () => { coolUntil.clear(); missing.clear(); };
 
 type Call = { status: number; text?: string };
 type CallOpts = { maxTokens?: number; timeoutMs?: number; temperature?: number };
@@ -109,7 +113,7 @@ async function askIntent(chain: Provider[], question: string, history: ReturnTyp
   const messages = buildIntentMessages(question, history);
   for (const p of chain) {
     if ((coolUntil.get(p.name) ?? 0) > Date.now()) continue;
-    const model = p.models[0];
+    const model = p.models.find((m) => !isMissing(p.name, m)) ?? p.models[0];
     const t = Date.now();
     try {
       const r = await callModel(p, model, messages, { maxTokens: 400, timeoutMs: INTENT_TIMEOUT_MS, temperature: 0 });
@@ -119,6 +123,7 @@ async function askIntent(chain: Provider[], question: string, history: ReturnTyp
         continue;
       }
       if (r.status !== 200) {
+        if (r.status === 400 || r.status === 404) missing.set(`${p.name}|${model}`, Date.now() + MISSING_MS);
         events.push({ evt: "intent", provider: p.name, model, result: r.status, ms: Date.now() - t });
         continue;
       }
@@ -250,6 +255,7 @@ export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
       continue;
     }
     for (const model of p.models) {
+      if (isMissing(p.name, model)) continue;
       const t = Date.now();
       let r: Call;
       try {
@@ -282,7 +288,10 @@ export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
         events.push({ evt: "quota", level: "warn", kind: "provider-limit", provider: p.name, model, note: "the provider says it is out of free quota; skipped for a minute" });
         break; // out of quota: next provider
       }
-      if (r.status === 400 || r.status === 404) continue; // this model is not available: try the next model
+      if (r.status === 400 || r.status === 404) {
+        missing.set(`${p.name}|${model}`, Date.now() + MISSING_MS);
+        continue; // this model is not available: try the next model
+      }
       if (r.status === 401 || r.status === 403) events.push({ evt: "quota", level: "error", kind: "key-rejected", provider: p.name, note: "the provider rejected the API key; check it in Netlify" });
       break; // bad key, server error: next provider
     }
