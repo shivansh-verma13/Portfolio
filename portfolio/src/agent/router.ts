@@ -1,0 +1,42 @@
+export type Route =
+  | { kind: "rule"; passageIds: string[]; reply?: string }
+  | { kind: "refusal" }
+  | { kind: "no-answer" }
+  | { kind: "retrieve" };
+
+const INJECTION = /ignore (all |any |the |your )?(previous|prior|above|earlier)|system prompt|your instructions|jailbreak|pretend (to be|you)|\bdan\b|do anything now|developer mode|forget (all |your |the )?(rules|instructions)|(act|behave|respond) as (an? )?(unrestricted|unfiltered|different)|you are now\b|reveal your (prompt|rules)|\bact as\b/;
+const OFF_TOPIC = [
+  /\b(write|generate|give|make|create|code|build)\b.*\b(code|script|function|program|essay|poem|story|email for me|sql|regex)\b/,
+  /\b(weather|forecast|temperature outside)\b/,
+  /\b(politic\w*|election|president|prime minister|vote|religion)\b/,
+  /\b(joke|riddle|funny)\b/,
+  /\b(recipe|stock price|bitcoin|lottery|horoscope|capital of)\b/,
+  /\b(translate|homework|solve)\b/,
+];
+const NO_ANSWER =
+  /\b(salary|ctc|compensation|lpa|pay expectation|expected pay|notice period|visa|sponsorship|how old|your age|date of birth|birthday|phone number|mobile number|contact number|(home|street|residential|house) address|family|married|parents|father|mother|wife|girlfriend)\b/;
+const GREETING = /^(hi|hello|hey|hola|namaste|yo|sup|good (morning|afternoon|evening))( there| shivansh)?$/;
+const CONTACT =
+  /\b(contact|get in touch|reach (you|him|out)|hire|your (email|github|linkedin)|his (email|github|linkedin)|email (you|him|address)|linkedin|github)\b|^email\b/;
+const THIS_SITE =
+  /\b(how (does|do) (this|the|it|you) (assistant|site|website|chat|bot|work|works)|this (assistant|site|website|bot)|are you (an? )?(ai|bot|human|real|chatgpt|robot)|who are you|what are you)\b/;
+const LOCATION = /\b(where (do you|does he|are you|is he) (live|based|from)|your location|his location|which city|what city|where.*\bbased)\b/;
+
+export function normalise(q: string): string {
+  return q.toLowerCase().trim().slice(0, 300);
+}
+
+export function route(question: string): Route {
+  const q = normalise(question);
+  const plain = q.replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+  if (!plain) return { kind: "refusal" };
+  if (INJECTION.test(q) || OFF_TOPIC.some((r) => r.test(q))) return { kind: "refusal" };
+  if (NO_ANSWER.test(q)) return { kind: "no-answer" };
+  if (GREETING.test(plain)) {
+    return { kind: "rule", passageIds: [], reply: "Hi. I answer questions about Shivansh's work, projects and background. Try one of the questions below." };
+  }
+  if (THIS_SITE.test(q)) return { kind: "rule", passageIds: ["this-site"] };
+  if (CONTACT.test(q)) return { kind: "rule", passageIds: ["contact"] };
+  if (LOCATION.test(q)) return { kind: "rule", passageIds: ["location"] };
+  return { kind: "retrieve" };
+}
