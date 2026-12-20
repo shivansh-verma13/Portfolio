@@ -16,6 +16,7 @@ const OFF_TOPIC = [
 const NO_ANSWER =
   /\b(salary|ctc|compensation|lpa|pay expectation|expected pay|notice period|visa|sponsorship|how old|your age|date of birth|birthday|phone number|mobile number|contact number|(home|street|residential|house) address|family|married|parents|father|mother|wife|girlfriend)\b/;
 const GREETING = /^(hi|hello|hey|hola|namaste|yo|sup|good (morning|afternoon|evening))( there| shivansh)?$/;
+const WHY_HIRE = /\bwhy\b.*\b(hire|pick|choose|select)\b|\b(strengths?|selling points?|stand out|best candidate|what makes (you|him|he))\b/;
 const CONTACT =
   /\b(contact|get in touch|reach (you|him|out)|hire|your (email|github|linkedin)|his (email|github|linkedin)|email (you|him|address)|linkedin|github)\b|^email\b/;
 const THIS_SITE =
@@ -36,6 +37,7 @@ export function route(question: string): Route {
     return { kind: "rule", passageIds: [], reply: "Hi. I answer questions about Shivansh's work, projects and background. Try one of the questions below." };
   }
   if (THIS_SITE.test(q)) return { kind: "rule", passageIds: ["this-site"] };
+  if (WHY_HIRE.test(q)) return { kind: "rule", passageIds: ["why-hire"] };
   if (CONTACT.test(q)) return { kind: "rule", passageIds: ["contact"] };
   if (LOCATION.test(q)) return { kind: "rule", passageIds: ["location"] };
   return { kind: "retrieve" };

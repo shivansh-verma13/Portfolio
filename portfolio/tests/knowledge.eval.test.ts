@@ -79,6 +79,7 @@ const CASES: Case[] = [
   { q: "How does the document chat check answers?", route: "retrieval", top: ["doc-chat", "doc-chat-decisions"] },
   // education and achievements
   { q: "Where did you study?", route: "retrieval", top: "education" },
+  { q: "Where did he study?", route: "retrieval", top: "education" },
   { q: "What degree do you have?", route: "retrieval", top: "education" },
   { q: "Did you win a hackathon?", route: "retrieval", top: "hackathon" },
   { q: "Tell me about the Great Indian Hackathon", route: "retrieval", top: "hackathon-gih" },
@@ -90,6 +91,9 @@ const CASES: Case[] = [
   { q: "Tell me about yourself", route: "retrieval", top: "summary" },
   { q: "Where are you based?", route: "rule", top: "location" },
   { q: "How can I contact you?", route: "rule", top: "contact" },
+  { q: "Why should we hire him?", route: "rule", top: "why-hire" },
+  { q: "Why should we hire you?", route: "rule", top: "why-hire" },
+  { q: "Are you available for hire?", route: "rule", top: "contact" },
   { q: "What's your email?", route: "rule", top: "contact" },
   { q: "What is your LinkedIn?", route: "rule", top: "contact" },
   { q: "What is your portfolio website?", route: "retrieval", top: "contact" },
@@ -149,6 +153,18 @@ describe("knowledge eval", () => {
         for (const s of splitSentences(a.text)) expect(known.has(s), `invented sentence: ${s}`).toBe(true);
       }
     });
+  });
+});
+
+describe("answers carry the facts people ask for", () => {
+  it.each(["Where did he study?", "What is his CGPA?", "Which university did he attend?"])("%s names the university", async (q) => {
+    const a = await ask(q);
+    expect(a.text).toMatch(/University School of Automation and Robotics/);
+  });
+  it("the hire answer gives reasons, not just contact details", async () => {
+    const a = await ask("Why should we hire him?");
+    expect(a.text).toMatch(/full-stack engineer/);
+    expect(a.text).not.toMatch(/@gmail\.com/);
   });
 });
 

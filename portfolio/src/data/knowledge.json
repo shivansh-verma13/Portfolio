@@ -1481,7 +1481,7 @@
 {
 "id": "education",
 "title": "Education",
-"text": "Shivansh has a B.Tech in Artificial Intelligence and Data Science from the University School of Automation and Robotics (USAR), GGSIPU EDC, Delhi. The degree ran from 2021 to 2025, and his CGPA is 8.3. He graduated in May 2025.",
+"text": "Shivansh studied for a B.Tech in Artificial Intelligence and Data Science at the University School of Automation and Robotics (USAR), GGSIPU EDC, Delhi, from 2021 to 2025, with a CGPA of 8.3, and graduated in May 2025.",
 "tags": [
 "education",
 "degree",
@@ -1630,6 +1630,27 @@
 "which city",
 "relocate",
 "remote"
+]
+},
+{
+"id": "why-hire",
+"title": "Why hire Shivansh",
+"text": "Shivansh is a full-stack engineer who builds the AI too, and he ships products end to end. At EDMO he cut multi-agent reply time from 30-45 seconds to 4-10 seconds. He engineers Angular and Next.js modules for 1,000+ users, and his Slate CRM automation reduced manual data processing by 40%.",
+"tags": [
+"hire",
+"strengths",
+"why",
+"candidate",
+"value",
+"impact",
+"results"
+],
+"aliases": [
+"why should we hire you",
+"why should we hire him",
+"why hire you",
+"what makes you stand out",
+"your strengths"
 ]
 },
 {
