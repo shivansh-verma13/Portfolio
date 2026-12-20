@@ -52,7 +52,6 @@ const modelSays = (content: string, status = 200) =>
 
 describe("/api/ask function", () => {
   beforeEach(() => {
-    process.env.URL = ORIGIN;
     process.env.GROQ_API_KEY = "test-key";
     delete process.env.LLM_API_KEY;
   });
@@ -77,6 +76,13 @@ describe("/api/ask function", () => {
       expect(body.fallback, question).toBe(true);
     }
     expect(f).not.toHaveBeenCalled();
+  });
+  it("accepts the site's own origin without any environment setup, and a cross-site page is refused", async () => {
+    vi.stubGlobal("fetch", modelSays("Shivansh cut the EDMO assistant's reply time from 30-45 seconds to 4-10 seconds."));
+    const own = await handle(new Request("https://my-real-site.netlify.app/api/ask", { method: "POST", headers: { origin: "https://my-real-site.netlify.app" }, body: JSON.stringify({ question: Q }) }), { store: memoryStore() });
+    expect(own.status).toBe(200);
+    const evil = await handle(new Request("https://my-real-site.netlify.app/api/ask", { method: "POST", headers: { origin: "https://evil.test" }, body: JSON.stringify({ question: Q }) }), { store: memoryStore() });
+    expect(evil.status).toBe(403);
   });
   it("rejects strangers, wrong methods and oversized or malformed requests", async () => {
     vi.stubGlobal("fetch", modelSays("x"));

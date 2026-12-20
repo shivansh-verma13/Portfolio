@@ -24,9 +24,10 @@ const FALLBACK = { fallback: true };
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 
-function allowedHosts(): Set<string> {
+/** The page may only call its own function: the request's Origin must be the host it is being sent to. */
+function allowedHosts(req: Request): Set<string> {
   const hosts = new Set(["localhost", "127.0.0.1"]);
-  for (const v of [process.env.URL, process.env.DEPLOY_PRIME_URL, process.env.DEPLOY_URL, process.env.ALLOWED_ORIGIN]) {
+  for (const v of [req.url, process.env.ALLOWED_ORIGIN]) {
     try {
       if (v) hosts.add(new URL(v).hostname);
     } catch { /* ignore a malformed value */ }
@@ -53,7 +54,7 @@ export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
   if (req.method !== "POST") return json({ error: "Use POST" }, 405);
   const origin = req.headers.get("origin");
   try {
-    if (!origin || !allowedHosts().has(new URL(origin).hostname)) return json({ error: "Not allowed" }, 403);
+    if (!origin || !allowedHosts(req).has(new URL(origin).hostname)) return json({ error: "Not allowed" }, 403);
   } catch {
     return json({ error: "Not allowed" }, 403);
   }
