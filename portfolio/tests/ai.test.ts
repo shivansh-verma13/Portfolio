@@ -235,4 +235,14 @@ describe("cache, backup provider and cool-down", () => {
     expect(providers({} as NodeJS.ProcessEnv)).toEqual([]);
     expect(providers({ LLM_API_KEY: "a", LLM_MODEL: "m1, m2" } as NodeJS.ProcessEnv)[0].models).toEqual(["m1", "m2"]);
   });
+  it("splits questions between two providers, and says which one answered", async () => {
+    process.env.GEMINI_API_KEY = "gem-key";
+    vi.stubGlobal("fetch", vi.fn(async (...args: unknown[]) => new Response(JSON.stringify({ choices: [{ message: { content: GOOD } }] }))));
+    const seen = new Set<string>();
+    for (const q of ["How fast is your assistant?", "How fast is the EDMO assistant?", "How quick are EDMO replies?", "What is the EDMO reply time?", "How long do EDMO answers take?", "Reply speed at EDMO?"]) {
+      const body = await (await handle(post({ question: q }), { store: memoryStore(), cache: null })).json();
+      if (body.via) seen.add(String(body.via).split(":")[0]);
+    }
+    expect(seen).toEqual(new Set(["primary", "backup"]));
+  });
 });

@@ -140,7 +140,10 @@ export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
     if (hit) return json({ text: hit, sources, cached: true });
   } catch { /* cache down: carry on */ }
 
+  // With two providers, split the questions between them (by the question's fingerprint) so both free quotas
+  // are used and each one is exercised. If the first choice fails, the other is tried.
   const chain = providers();
+  if (chain.length > 1 && parseInt(fingerprint.slice(0, 2), 16) % 2 === 1) chain.reverse();
   if (!chain.length) return json({ ...FALLBACK, reason: "not-configured" });
 
   const counter = deps.store === undefined ? await blobs("ask-usage").then(asCounter) : deps.store;
@@ -168,7 +171,7 @@ export async function handle(req: Request, deps: Deps = {}): Promise<Response> {
         try {
           await cache?.set(fingerprint, text);
         } catch { /* cache down: still answer */ }
-        return json({ text, sources });
+        return json({ text, sources, via: `${p.name}:${model}` });
       }
       detail.push(`${p.name}:${model}:${r.status}`);
       if (r.status === 429) {
